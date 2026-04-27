@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude at RedPeg — Team Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f2f0ed; --surface: #fff; --card: #f7f6f3; --border: #e3e0db; --bm: #ccc9c3;
+  --red: #C8201A; --blue: #1a6fc4; --green: #1a8c5a; --purple: #6b4fc8; --orange: #c26418;
+  --t1: #141210; --t2: #524f4b; --t3: #a09d98;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body { background: var(--bg); color: var(--t1); font-family: 'DM Sans', sans-serif; min-height: 100vh; line-height: 1.6; }
+
+.banner { background: var(--red); color: #fff; text-align: center; padding: 9px 32px; font-family: 'League Gothic', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.banner span { font-family: 'DM Sans', sans-serif; font-weight: 400; font-size: 12px; opacity: .85; letter-spacing: .03em; text-transform: none; margin-left: 10px; }
+
+.header { background: var(--surface); border-bottom: 2px solid var(--border); padding: 22px 48px 20px; display: flex; align-items: center; gap: 14px; }
+.bb { width: 38px; height: 38px; background: var(--red); display: flex; align-items: center; justify-content: center; font-family: 'League Gothic', sans-serif; font-size: 14px; color: #fff; font-weight: 800; flex-shrink: 0; }
+.bn { font-family: 'League Gothic', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+.title { font-family: 'League Gothic', sans-serif; font-size: 30px; font-weight: 800; letter-spacing: .02em; color: var(--t1); line-height: 1; margin-top: 2px; }
+.subtitle { font-size: 14px; color: var(--t3); margin-top: 3px; }
+
+.toc { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 48px; display: flex; gap: 6px; flex-wrap: wrap; }
+.toc a { font-family: 'League Gothic', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--t3); text-decoration: none; padding: 4px 10px; border: 1px solid transparent; transition: all .15s; }
+.toc a:hover { color: var(--t1); border-color: var(--border); background: var(--card); }
+
+.page { max-width: 980px; margin: 0 auto; padding: 44px 48px 80px; }
+.section { margin-bottom: 56px; }
+.sh { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; padding-bottom: 12px; border-bottom: 2px solid var(--border); }
+.sn { width: 30px; height: 30px; background: var(--red); color: #fff; font-family: 'League Gothic', sans-serif; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sl { font-family: 'League Gothic', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--t1); }
+.sd { font-size: 13px; color: var(--t3); margin-left: auto; white-space: nowrap; }
+
+.product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pc { background: var(--surface); border: 1px solid var(--border); padding: 22px; }
+.pc-label { font-family: 'League Gothic', sans-serif; font-size: 18px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 4px; }
+.pc.chat .pc-label { color: var(--red); }
+.pc.cowork .pc-label { color: var(--blue); }
+.pc.code .pc-label { color: var(--t3); }
+.pc-sub { font-size: 12px; color: var(--t3); font-family: 'JetBrains Mono', monospace; margin-bottom: 12px; }
+.pc-body { font-size: 14px; color: var(--t2); line-height: 1.65; }
+.pc-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 3px 8px; margin-top: 12px; }
+.pc.chat .pc-tag { background: rgba(200,32,26,.1); color: var(--red); }
+.pc.cowork .pc-tag { background: rgba(26,111,196,.1); color: var(--blue); }
+.pc.code .pc-tag { background: rgba(160,157,153,.12); color: var(--t3); }
+
+.callout { border: 1px solid rgba(200,32,26,.2); border-left: 3px solid var(--red); background: rgba(200,32,26,.04); padding: 16px 20px; margin-bottom: 22px; }
+.callout-label { font-family: 'League Gothic', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+.callout p { font-size: 14px; color: var(--t2); line-height: 1.65; }
+.callout p + p { margin-top: 8px; }
+.callout p strong { color: var(--t1); }
+.callout.blue { background: rgba(26,111,196,.04); border-color: rgba(26,111,196,.2); border-left-color: var(--blue); }
+.callout.blue .callout-label { color: var(--blue); }
+.callout.green { background: rgba(26,140,90,.04); border-color: rgba(26,140,90,.2); border-left-color: var(--green); }
+.callout.green .callout-label { color: var(--green); }
+
+.uc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.uc { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--border); padding: 18px 20px; }
+.uc.red { border-left-color: var(--red); background: rgba(200,32,26,.03); }
+.uc.blue { border-left-color: var(--blue); background: rgba(26,111,196,.03); }
+.uc.green { border-left-color: var(--green); background: rgba(26,140,90,.03); }
+.uc.purple { border-left-color: var(--purple); background: rgba(107,79,200,.03); }
+.uc.orange { border-left-color: var(--orange); background: rgba(194,100,24,.03); }
+.uc.full { grid-column: 1 / -1; }
+.uc-title { font-family: 'League Gothic', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 7px; }
+.uc.red .uc-title { color: var(--red); }
+.uc.blue .uc-title { color: var(--blue); }
+.uc.green .uc-title { color: var(--green); }
+.uc.purple .uc-title { color: var(--purple); }
+.uc.orange .uc-title { color: var(--orange); }
+.uc-body { font-size: 14px; color: var(--t2); line-height: 1.65; }
+.uc-body strong { color: var(--t1); font-weight: 600; }
+.uc-body em { color: var(--t3); font-style: normal; font-size: 12px; display: block; margin-top: 8px; font-family: 'JetBrains Mono', monospace; }
+
+.steps { display: flex; flex-direction: column; gap: 0; margin: 4px 0 16px; }
+.step { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.step:last-child { border-bottom: none; }
+.step-num { width: 28px; height: 28px; background: var(--red); color: #fff; font-family: 'League Gothic', sans-serif; font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.step-num.blue { background: var(--blue); }
+.step-num.green { background: var(--green); }
+.step-body-wrap { flex: 1; }
+.step-title { font-size: 15px; font-weight: 600; color: var(--t1); margin-bottom: 4px; }
+.step-body { font-size: 14px; color: var(--t2); line-height: 1.65; }
+.step-body strong { color: var(--t1); }
+
+.sk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.sk { background: var(--surface); border: 1px solid var(--border); padding: 18px; }
+.sk-name { font-family: 'League Gothic', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--t1); margin-bottom: 6px; }
+.sk-def { font-size: 14px; color: var(--t2); line-height: 1.6; margin-bottom: 10px; }
+.sk-ex { font-size: 12px; color: var(--t3); line-height: 1.55; font-family: 'JetBrains Mono', monospace; }
+
+.share-grid { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 0; background: var(--surface); border: 1px solid var(--border); }
+.sh-head { font-family: 'League Gothic', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--t3); padding: 11px 14px; background: var(--card); border-bottom: 2px solid var(--border); }
+.sh-head.center { text-align: center; }
+.sh-item { padding: 9px 14px; font-size: 14px; color: var(--t2); border-bottom: 1px solid var(--border); }
+.sh-item.name { color: var(--t1); font-weight: 500; }
+.sh-item.val { text-align: center; }
+.sh-item.yes { color: var(--green); font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+.sh-item.no { color: var(--t3); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+.sh-item.partial { color: var(--orange); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+.qt { width: 100%; border-collapse: collapse; background: var(--surface); }
+.qt th { font-family: 'League Gothic', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--t3); text-align: left; padding: 11px 14px; border-bottom: 2px solid var(--border); background: var(--card); }
+.qt td { font-size: 14px; color: var(--t2); padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.qt tr:last-child td { border-bottom: none; }
+.qt td:first-child { font-weight: 500; color: var(--t1); }
+.qt td.where { font-family: 'JetBrains Mono', monospace; font-size: 12px; white-space: nowrap; }
+.where.chat { color: var(--red); }
+.where.project { color: var(--red); }
+.where.cowork { color: var(--blue); }
+
+.glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gitem { background: var(--surface); border: 1px solid var(--border); padding: 18px 20px; }
+.gitem.full { grid-column: 1 / -1; }
+.gterm { font-family: 'League Gothic', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+.gterm.blue { color: var(--blue); }
+.gterm.green { color: var(--green); }
+.gterm.purple { color: var(--purple); }
+.gterm.orange { color: var(--orange); }
+.gterm.gray { color: var(--t3); }
+.gdef { font-size: 14px; color: var(--t2); line-height: 1.65; }
+.gdef strong { color: var(--t1); font-weight: 600; }
+.gdef em { color: var(--t3); font-style: normal; font-size: 12.5px; display: block; margin-top: 8px; font-family: 'JetBrains Mono', monospace; }
+
+/* ARTIFACT DIAGRAM */
+.ad-wrap { background: var(--surface); border: 1px solid var(--border); padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 16px; }
+.ad-label { font-family: 'League Gothic', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--t3); margin-bottom: 12px; }
+.chat-bubble { background: var(--card); border: 1px solid var(--border); padding: 11px 14px; font-size: 13.5px; color: var(--t2); line-height: 1.5; margin-bottom: 8px; }
+.chat-bubble.user { background: rgba(200,32,26,.05); border-color: rgba(200,32,26,.15); }
+.chat-bubble strong { color: var(--t1); font-weight: 600; }
+.ap { background: var(--card); border: 1px solid var(--bm); }
+.ap-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.ap-name { font-size: 13px; font-weight: 600; color: var(--t1); }
+.ap-btns { display: flex; gap: 6px; }
+.ap-btn { font-size: 11px; background: transparent; border: 1px solid var(--border); color: var(--t2); padding: 3px 8px; }
+.ap-drop { font-size: 11px; background: var(--red); color: #fff; border: none; padding: 3px 10px; }
+.ap-body { text-align: center; padding: 20px; font-size: 13px; color: var(--t3); border-bottom: 1px dashed var(--border); margin: 12px; }
+.ap-menu { margin: 0; }
+.ap-mi { padding: 9px 14px; font-size: 13.5px; color: var(--t2); border-bottom: 1px solid var(--border); }
+.ap-mi:last-child { border-bottom: none; }
+.ap-mi strong { color: var(--t1); }
+
+.footer { border-top: 2px solid var(--border); padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; background: var(--surface); }
+.footer-l { font-family: 'League Gothic', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+.footer-r { font-size: 12px; color: var(--t3); font-family: 'JetBrains Mono', monospace; }
+
+.sub-label { font-family: 'League Gothic', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--t3); margin-bottom: 14px; margin-top: 28px; display: block; }
+
+@media print {
+  .banner, .toc { display: none; }
+  body { background: #fff; }
+  .page { padding: 24px; }
+  .header, .footer { padding: 16px 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="banner">Internal Team Reference <span>Share inside Claude Projects — Not for external distribution</span></div>
+
+<div class="header">
+  <div class="bb">RP</div>
+  <div>
+    <div class="bn">RedPeg Marketing</div>
+    <div class="title">Claude at RedPeg</div>
+    <div class="subtitle">What it is, when to use it, and how to get the most out of it — every day</div>
+  </div>
+</div>
+
+<div class="toc">
+  <a href="#products">1. The Three Products</a>
+  <a href="#projects">2. Projects</a>
+  <a href="#sharing">3. Sharing</a>
+  <a href="#artifacts">4. Artifacts</a>
+  <a href="#when">5. What to Open When</a>
+  <a href="#decks">6. Building Decks</a>
+  <a href="#skills">7. Skills & Integrations</a>
+  <a href="#quickref">8. Quick Reference</a>
+  <a href="#glossary">9. Glossary</a>
+</div>
+
+<div class="page">
+
+  <!-- 1. PRODUCTS -->
+  <div class="section" id="products">
+    <div class="sh"><div class="sn">1</div><div class="sl">The Three Products</div><div class="sd">What each one actually is</div></div>
+    <div class="product-grid">
+      <div class="pc chat">
+        <div class="pc-label">Claude Chat</div>
+        <div class="pc-sub">claude.ai — browser or mobile app</div>
+        <div class="pc-body">The main interface — where most of the team will spend most of their time. You type, Claude responds. It looks like ChatGPT, but supports <strong>Projects</strong>, <strong>Skills</strong>, and live connections to tools like Asana and Slack. Most tasks in this guide happen here.</div>
+        <span class="pc-tag">Everyone uses this</span>
+      </div>
+      <div class="pc cowork">
+        <div class="pc-label">Claude Cowork</div>
+        <div class="pc-sub">Desktop app — download required</div>
+        <div class="pc-body">Lets Claude operate your computer — opening files, moving folders, filling in documents, building decks in PowerPoint. Most people don't know this is possible. Best for clearly defined, repeatable tasks: organize a shoot folder, populate a recap template, build a deck from an outline.</div>
+        <span class="pc-tag">For file & document work</span>
+      </div>
+      <div class="pc code">
+        <div class="pc-label">Claude Code</div>
+        <div class="pc-sub">Command-line tool — developers only</div>
+        <div class="pc-body">A command line is a text-based interface where developers type instructions directly to the computer — no buttons, no visual interface. This is a developer tool for building integrations or internal software. If you're not writing code, you won't use this.</div>
+        <span class="pc-tag">Developers only</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. PROJECTS -->
+  <div class="section" id="projects">
+    <div class="sh"><div class="sn">2</div><div class="sl">Projects</div><div class="sd">Your always-on, already-briefed workspace</div></div>
+
+    <div class="callout">
+      <div class="callout-label">What a Project actually is</div>
+      <p>A Project is a persistent workspace in Claude that <strong>remembers context, holds reference files, and follows custom instructions</strong> every time someone opens it. Think of it as a team member who already knows the client, the brand, the tone, and how you work — without you re-explaining anything. Every chat you start inside a Project picks up all of that automatically.</p>
+    </div>
+
+    <div class="uc-grid" style="margin-bottom: 20px;">
+      <div class="uc red">
+        <div class="uc-title">How to Organize Clients</div>
+        <div class="uc-body"><strong>One Project per client</strong> is the clean default. That Project holds brand guidelines, tone of voice, standing instructions, and reference material. Everyone on the account gets added.<br><br>Individual programs can be <strong>separate Projects</strong> if they're complex enough — or just chats inside the client Project. Rule of thumb: if you'd make a new server folder for it, it probably warrants its own Project.
+        <em>Example: Nike (Client Project) → Nike CVTS 2025 (Sub-Project)</em></div>
+      </div>
+      <div class="uc blue">
+        <div class="uc-title">Brand Guidelines Go Here</div>
+        <div class="uc-body">The most common complaint about AI at agencies: it doesn't know the brand. Wrong tone, generic language, off-brand copy. <strong>That happens when nothing is loaded.</strong><br><br>Upload brand guidelines to a Project once and Claude follows them on every response — tone of voice, naming conventions, approved language, legal restrictions. Brief it once. It holds permanently.
+        <em>Upload: brand PDFs, tone docs, approved copy samples, do-not-say lists</em></div>
+      </div>
+      <div class="uc orange full">
+        <div class="uc-title">Projects in Cowork Are a Different Thing</div>
+        <div class="uc-body">Projects in Cowork are <strong>saved automation workflows on your local computer</strong> — not a shared workspace. They don't connect to or sync with your claude.ai Projects. Think of them as saved task recipes: "organize this folder," "build this deck." Same word, completely different concept.</div>
+      </div>
+    </div>
+
+    <span class="sub-label">What's Shared vs. Private Inside a Claude.ai Project</span>
+    <div class="share-grid">
+      <div class="sh-head">Item</div><div class="sh-head center">Shared?</div><div class="sh-head">Notes</div>
+      <div class="sh-item name">Project instructions + context</div><div class="sh-item val yes">✓ Yes</div><div class="sh-item">All Project members see and benefit from these automatically</div>
+      <div class="sh-item name">Uploaded files (brand docs, briefs)</div><div class="sh-item val yes">✓ Yes</div><div class="sh-item">Shared with everyone who has access to the Project</div>
+      <div class="sh-item name">Skills</div><div class="sh-item val yes">✓ Yes</div><div class="sh-item">Available to every member of the Project</div>
+      <div class="sh-item name">Integrations (Asana, Slack, etc.)</div><div class="sh-item val partial">~ Partial</div><div class="sh-item">Set at account level — access may vary per team member</div>
+      <div class="sh-item name">Individual chats</div><div class="sh-item val no">✗ Private</div><div class="sh-item">Private to the person who created them — share separately if needed</div>
+      <div class="sh-item name">Artifacts (tools, outputs, files)</div><div class="sh-item val no">✗ Private</div><div class="sh-item">Live in the chat that created them — share that chat to share the artifact</div>
+      <div class="sh-item name">The Project itself</div><div class="sh-item val no">✗ Private first</div><div class="sh-item">Private by default until you invite people — see Section 3</div>
+      <div class="sh-item name">Cowork automations</div><div class="sh-item val no">✗ No</div><div class="sh-item">Local to the machine Cowork is installed on</div>
+    </div>
+  </div>
+
+  <!-- 3. SHARING -->
+  <div class="section" id="sharing">
+    <div class="sh"><div class="sn">3</div><div class="sl">Sharing — How It Actually Works</div><div class="sd">Not what you're picturing</div></div>
+
+    <div class="callout">
+      <div class="callout-label">This is not sending a file or an email attachment</div>
+      <p>When we say "share a Project," we don't mean copy and paste it somewhere, attach it to an email, or export anything. <strong>Sharing in Claude means giving someone access so it appears directly in their Claude account</strong> — like adding someone to a shared Google Drive folder. They open Claude, they see the Project, they're in. No attachments. No forwarding. Nothing to download.</p>
+    </div>
+
+    <span class="sub-label">How to Share a Project — Step by Step</span>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body-wrap">
+          <div class="step-title">Open the Project in Claude</div>
+          <div class="step-body">In the left sidebar on claude.ai, find the Project you want to share and click into it.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body-wrap">
+          <div class="step-title">Open Project Settings</div>
+          <div class="step-body">Look for a settings icon or "Manage Project" option near the top of the Project view.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body-wrap">
+          <div class="step-title">Invite by typing their email address</div>
+          <div class="step-body"><strong>Enter the email address the person uses to log into claude.ai.</strong> This is not drafting an email to them. It's granting their Claude account access to this Project. They don't receive an email with a file — the Project just appears in their Claude sidebar the next time they log in.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body-wrap">
+          <div class="step-title">They're in — no action required on their end</div>
+          <div class="step-body">The Project shows up in their Claude account. All shared files, instructions, and Skills are immediately available. <strong>Their individual chats are still private to them</strong>, even inside the shared Project.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout blue" style="margin-top: 8px;">
+      <div class="callout-label">Sharing a Specific Chat or Artifact</div>
+      <p>A shared Project does not automatically share the chats inside it. To share a specific chat — or an artifact inside it — look for the <strong>Share button or link icon</strong> at the top of that chat. This generates a link. Anyone with a Claude account who has that link can view the chat. They don't need to be in the Project to access it.</p>
+    </div>
+  </div>
+
+  <!-- 4. ARTIFACTS -->
+  <div class="section" id="artifacts">
+    <div class="sh"><div class="sn">4</div><div class="sl">Artifacts</div><div class="sd">When Claude builds something you can actually use</div></div>
+
+    <div class="callout">
+      <div class="callout-label">What an artifact is</div>
+      <p>An Artifact is something Claude builds that <strong>opens in a panel on the right side of your screen</strong>, alongside your chat. It's not just text — it's a functional, interactive output. Examples: the Creative Scope Calculator, a formatted doc, a schedule template, a budget tracker, a decision tool. When Claude creates one, the panel slides open automatically. Your conversation stays on the left; the artifact lives on the right.</p>
+    </div>
+
+    <div class="ad-wrap">
+      <div>
+        <div class="ad-label">What the chat looks like</div>
+        <div class="chat-bubble user"><strong>You:</strong> Build me a reusable workback schedule template for experiential programs.</div>
+        <div class="chat-bubble">Claude: Here's a workback template — it's open in the panel to your right. You can download it or add it to this Project so the whole team can access it.</div>
+        <div style="margin-top: 14px; font-size: 13.5px; color: var(--t3); line-height: 1.6;">The chat continues normally on the left. The artifact is live in the panel on the right.</div>
+      </div>
+      <div>
+        <div class="ad-label">The artifact panel (opens on right side of screen)</div>
+        <div class="ap">
+          <div class="ap-bar">
+            <div class="ap-name">Workback Schedule Template</div>
+            <div class="ap-btns">
+              <div class="ap-btn">⟳</div>
+              <div class="ap-drop">Actions ▾</div>
+            </div>
+          </div>
+          <div class="ap-body">[ Your artifact renders here — interactive and ready to use ]</div>
+          <div class="ap-menu">
+            <div class="ap-mi"><strong>Download</strong> — saves the file to your computer</div>
+            <div class="ap-mi"><strong>Add to Project</strong> — pins it so the whole team can access it</div>
+            <div class="ap-mi"><strong>Copy contents</strong> — copies the raw text or code</div>
+            <div class="ap-mi"><strong>Share chat</strong> — generates a link to this conversation</div>
+          </div>
+        </div>
+        <div style="margin-top: 10px; font-size: 13px; color: var(--t3); line-height: 1.55;">The dropdown arrow on the Actions button reveals these options. <strong style="color:var(--t2);">"Add to Project"</strong> is how you make an artifact available to the rest of your team without sharing the entire chat.</div>
+      </div>
+    </div>
+
+    <div class="uc-grid">
+      <div class="uc red">
+        <div class="uc-title">What We Build as Artifacts</div>
+        <div class="uc-body">Interactive tools (the scope calculator), formatted reference docs, schedule templates, budget trackers, decision guides, dashboards. If you find yourself wanting to reuse something Claude built, that's the signal to pin it to the Project.</div>
+      </div>
+      <div class="uc blue">
+        <div class="uc-title">Artifacts vs. Regular Text</div>
+        <div class="uc-body">Most of what Claude produces is text in the chat — drafts, outlines, copy. That's not an artifact. An artifact is specifically something Claude renders as a <strong>separate, functional output</strong> in the side panel. If a panel opens on the right, that's an artifact. If it's a block of text in the conversation, it's not.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. WHAT TO OPEN WHEN -->
+  <div class="section" id="when">
+    <div class="sh"><div class="sn">5</div><div class="sl">What to Open, When, and Why</div><div class="sd">Practical examples for every task</div></div>
+
+    <span class="sub-label" style="margin-top: 0;">Just Open a Chat — for one-off tasks, no setup needed</span>
+    <div class="callout blue" style="margin-bottom: 20px;">
+      <div class="callout-label">The fast lane</div>
+      <p>Use it like a smarter Google — except Claude does real work with the answer. <strong>If you'd throw it away after, just open a chat.</strong></p>
+    </div>
+    <div class="uc-grid" style="margin-bottom: 32px;">
+      <div class="uc red">
+        <div class="uc-title">Emails to Clients</div>
+        <div class="uc-body">Paste in the thread, tell Claude what you want to say and what tone to hit. "Write a reply to this email. We need to push the deadline a week. Confident, not apologetic." Done in 30 seconds.
+        <em>For repeat clients → use a Project Chat (already knows the relationship)</em></div>
+      </div>
+      <div class="uc blue">
+        <div class="uc-title">Quick Research</div>
+        <div class="uc-body">"What are the top modular furniture vendors in experiential marketing?" or "Find 5 ambient lighting options for an outdoor activation under $500." Claude pulls and summarizes — no link-clicking.
+        <em>For client-specific research → do it inside their Project so context stays</em></div>
+      </div>
+      <div class="uc green">
+        <div class="uc-title">Recap Notes</div>
+        <div class="uc-body">Paste raw notes from a call or site visit. "Clean this up into a structured recap I can send to the client." Give it the messy version, get back something sendable.</div>
+      </div>
+      <div class="uc purple">
+        <div class="uc-title">One-Off Ideation</div>
+        <div class="uc-body">Quick concept riff with no program context needed. For real program ideation, use the Ideation Skill inside the RedPeg Project — it follows our framework, not a generic brainstorm.</div>
+      </div>
+    </div>
+
+    <span class="sub-label">Open a Project Chat — when context matters</span>
+    <div class="callout" style="margin-bottom: 20px;">
+      <div class="callout-label">Already briefed. No re-explaining needed.</div>
+      <p>The Project knows the client, brand, tone, and your connected tools. Every chat inside picks up that context automatically. <strong>The more you use a client Project, the less setup you do on every task.</strong></p>
+    </div>
+    <div class="uc-grid" style="margin-bottom: 32px;">
+      <div class="uc red">
+        <div class="uc-title">Client Emails (with context)</div>
+        <div class="uc-body">The Project has the brand tone and relationship loaded. "Draft a status update for the Nike activation — two weeks out, renders approved, waiting on fab quote." Right voice, right context, no briefing.
+        <em>"Draft a follow-up to Sarah re: budget revision. Short. Don't re-explain the whole situation."</em></div>
+      </div>
+      <div class="uc blue">
+        <div class="uc-title">SOW & Budget Scoping</div>
+        <div class="uc-body">The Creative Scope Calculator is a shared Project — live next week. Select deliverables, get a scoped hour range and cost estimate. Use this before writing any SOW so creative hours don't get compressed to hit a number.
+        <em>Open the Scope Calculator Project any time you're building or reviewing a creative budget.</em></div>
+      </div>
+      <div class="uc green">
+        <div class="uc-title">Timelines & Workback Schedules</div>
+        <div class="uc-body">Claude is connected to Asana. "Pull the open tasks for [program] and build me a workback from June 14th." Claude reads your actual Asana board and builds the schedule — you're not manually reading cards.
+        <em>"What's still open on Pokémon?" / "Flag anything due this week across my active programs."</em></div>
+      </div>
+      <div class="uc purple">
+        <div class="uc-title">Research (products, furniture, vendors)</div>
+        <div class="uc-body">Do it inside the client Project. "Find 5 LED bar top options for a 10x10 footprint, under $2,000/unit, through a national rental vendor." Context stays — no re-briefing next time.
+        <em>Turn on web search for live pricing and current availability.</em></div>
+      </div>
+      <div class="uc orange">
+        <div class="uc-title">Program Ideation</div>
+        <div class="uc-body">The Ideation Skill lives in the RedPeg Project. Describe the program — brand, audience, environment, objective — and run the Skill. RedPeg's framework, not a generic AI brainstorm.
+        <em>Open RedPeg Ideation Project → describe the brief → run the Skill.</em></div>
+      </div>
+      <div class="uc red">
+        <div class="uc-title">Deck Content — Build Here First</div>
+        <div class="uc-body">Build the full outline in a Project Chat — slide titles, talking points, copy per section. Then hand it off to PowerPoint. See Section 6 for the full flow.
+        <em>Never open PowerPoint first. Start here, finish there.</em></div>
+      </div>
+    </div>
+
+    <span class="sub-label">Open Cowork — for the mechanical stuff</span>
+    <div class="callout blue" style="margin-bottom: 20px;">
+      <div class="callout-label">When you want Claude to do work in the file, not just talk about it</div>
+      <p>Cowork operates your computer — opening apps, moving files, filling in documents. Best for repeatable tasks where you'd otherwise be doing mechanical copy-paste work yourself.</p>
+    </div>
+    <div class="uc-grid">
+      <div class="uc blue">
+        <div class="uc-title">Organizing Files After a Shoot</div>
+        <div class="uc-body">"Go to Downloads, find today's images, rename them with the client name and date, move them to Nike > Activation > Photography." Claude does the file work — you don't touch anything.
+        <em>Works for any repeatable file organization task.</em></div>
+      </div>
+      <div class="uc blue">
+        <div class="uc-title">Populating a Recap Template</div>
+        <div class="uc-body">You have call notes in one file and a template in another. "Open the recap template, pull my notes from this file, and populate it." Cowork bridges the files and does the work.
+        <em>The cleaner your notes, the cleaner the output.</em></div>
+      </div>
+      <div class="uc blue">
+        <div class="uc-title">Excel Budget Updates (coming soon)</div>
+        <div class="uc-body">"Open the Q2 budget tracker and update the Nike line items with these numbers." Claude opens the file and makes the updates. You review and save. M365 coming next week.
+        <em>Works for any Excel template population task.</em></div>
+      </div>
+      <div class="uc blue">
+        <div class="uc-title">Building Decks</div>
+        <div class="uc-body">Start with an outline from a Project Chat. Open Cowork: "Build a deck from this outline using the RedPeg template." Cowork opens PowerPoint, creates slides, drops in content. You handle design polish. See Section 6 for the complete flow.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. DECKS -->
+  <div class="section" id="decks">
+    <div class="sh"><div class="sn">6</div><div class="sl">Building Decks — The Full Flow</div><div class="sd">From chat to finished PowerPoint</div></div>
+
+    <div class="callout">
+      <div class="callout-label">Can I kick off a deck from inside a Project Chat?</div>
+      <p>Yes. If the PowerPoint integration is active, you can be in a Project Chat, finish your outline, and say "build this as a PowerPoint file." Claude generates a real .pptx file and gives you a download link — <strong>without switching apps</strong>. The outline you built in chat becomes the deck.</p>
+    </div>
+
+    <span class="sub-label" style="margin-top: 0;">The Recommended Flow</span>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num blue">1</div>
+        <div class="step-body-wrap">
+          <div class="step-title">Build the content in a Project Chat</div>
+          <div class="step-body">Start in claude.ai inside the relevant client Project. Tell Claude what the deck is for and who the audience is. Ask it to build a full outline — slide titles, talking points, key copy per section. The Project's context means Claude already knows the client and brand. This is the thinking work.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num blue">2</div>
+        <div class="step-body-wrap">
+          <div class="step-title">Refine the structure in chat — not in PowerPoint</div>
+          <div class="step-body">Iterate on the flow here. It's faster to adjust a slide title in chat than rearrange slides after the deck is built. Get the structure right before handing anything off.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num blue">3</div>
+        <div class="step-body-wrap">
+          <div class="step-title">Hand off to PowerPoint — two options</div>
+          <div class="step-body"><strong>Option A — From Chat directly:</strong> If the PowerPoint MCP integration is active, say in the same chat: "Now build this as a .pptx file." Claude generates the file and produces a download link — no switching apps.<br><br><strong>Option B — Via Cowork:</strong> Open Cowork, paste the outline, and tell it: "Build a deck from this outline using the RedPeg template." Cowork opens PowerPoint, creates the slides, and drops in content. You handle final design.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num blue">4</div>
+        <div class="step-body-wrap">
+          <div class="step-title">Download and finish in PowerPoint</div>
+          <div class="step-body">The output is a real .pptx file — open it in PowerPoint normally. Claude built the structure and populated the content. You apply design polish, adjust layouts, add imagery. You're finishing a draft, not starting from blank.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout green" style="margin-top: 4px;">
+      <div class="callout-label">The rule</div>
+      <p>Never open PowerPoint to start a deck from scratch. Always build content and structure in Claude first, then export to PowerPoint to finish. The blank slide problem disappears when the content already exists.</p>
+    </div>
+  </div>
+
+  <!-- 7. SKILLS -->
+  <div class="section" id="skills">
+    <div class="sh"><div class="sn">7</div><div class="sl">Skills, Integrations & Plugins</div><div class="sd">What's different and why it matters</div></div>
+
+    <div class="callout">
+      <div class="callout-label">Quick distinction</div>
+      <p>A <strong>Skill</strong> teaches Claude how to work your way. An <strong>Integration</strong> connects Claude to an external tool so it can take real action there. Skills are the highest-leverage thing we've built for the team — once they're in a Project, everyone gets the same behavior without re-explaining anything.</p>
+    </div>
+
+    <div class="sk-grid">
+      <div class="sk">
+        <div class="sk-name">Skill</div>
+        <div class="sk-def">A saved instruction set that teaches Claude a specific workflow — the methodology, tone, output format, and decision logic for a recurring task. Lives inside a Project. Everyone in that Project gets the same behavior automatically, every time.</div>
+        <div class="sk-ex">Built at RedPeg: Morning Briefing, Ideation Framework, Creative Scope Calculator, CCO Deck Review, SOW Scoping, Session Handoff</div>
+      </div>
+      <div class="sk">
+        <div class="sk-name">Integration (MCP)</div>
+        <div class="sk-def">A live connection to an external tool — Asana, Slack, Notion, Excel — that lets Claude read data and take real action inside it. Not just describe what's there, but actually pull tasks, post updates, update records. Set up at the account level.</div>
+        <div class="sk-ex">Currently connected: Asana, Slack, Notion. Coming soon: NetSuite (timesheets), Microsoft 365 (Outlook, Teams, SharePoint)</div>
+      </div>
+      <div class="sk">
+        <div class="sk-name">Plugin</div>
+        <div class="sk-def">Not a Claude term. If you used ChatGPT plugins before, Integrations (MCP connectors) are the equivalent — connecting Claude to external tools. More capable and more stable than how ChatGPT plugins worked.</div>
+        <div class="sk-ex">Coming from ChatGPT? Forget "plugins." Think of Integrations as the grown-up version of that concept.</div>
+      </div>
+    </div>
+
+    <div class="callout blue">
+      <div class="callout-label">Do Skills work in Cowork and Code?</div>
+      <p>Skills built in claude.ai Projects are specific to that environment. They don't carry over to Cowork or Code automatically. The underlying AI is the same across all three products — but the custom instructions and saved workflows you've built into your Projects don't transfer. <strong>Build and maintain Skills in claude.ai</strong>, where your account and creative teams are already working.</p>
+    </div>
+  </div>
+
+  <!-- 8. QUICK REF -->
+  <div class="section" id="quickref">
+    <div class="sh"><div class="sn">8</div><div class="sl">Quick Decision Guide</div><div class="sd">Not sure where to start? Use this.</div></div>
+    <table class="qt">
+      <thead><tr><th>Task</th><th>Where</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Draft a quick client email</td><td class="where chat">Chat</td><td>Paste thread + state tone. 30 seconds.</td></tr>
+        <tr><td>Draft email for a repeat client</td><td class="where project">Project Chat</td><td>Already knows the client, relationship, and voice</td></tr>
+        <tr><td>Ideate concepts for a program</td><td class="where project">Project Chat</td><td>Use the Ideation Skill — not a blank chat</td></tr>
+        <tr><td>Scope creative hours for a SOW</td><td class="where project">Scope Calculator Project</td><td>Live next week — shared with the full team</td></tr>
+        <tr><td>Pull Asana tasks + build workback</td><td class="where project">Project Chat</td><td>Asana integration is live and connected</td></tr>
+        <tr><td>Research vendors, products, furniture</td><td class="where chat">Chat or Project Chat</td><td>Inside client Project if program-specific</td></tr>
+        <tr><td>Clean up and format recap notes</td><td class="where chat">Chat</td><td>Paste raw notes, get back something sendable</td></tr>
+        <tr><td>Build deck content and outline</td><td class="where project">Project Chat</td><td>Build here first — then export to PowerPoint</td></tr>
+        <tr><td>Build the actual PowerPoint file</td><td class="where cowork">Chat (MCP) or Cowork</td><td>See Section 6 for the full flow</td></tr>
+        <tr><td>Organize and rename files</td><td class="where cowork">Cowork</td><td>Best for repeatable file tasks</td></tr>
+        <tr><td>Update a budget spreadsheet</td><td class="where cowork">Cowork</td><td>Once M365 integration is live</td></tr>
+        <tr><td>Get feedback on a deck</td><td class="where project">Project Chat</td><td>Use the CCO Deck Review Skill</td></tr>
+        <tr><td>Something quick you'd throw away after</td><td class="where chat">Chat</td><td>Don't overthink it — just open a chat</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 9. GLOSSARY -->
+  <div class="section" id="glossary">
+    <div class="sh"><div class="sn">9</div><div class="sl">Glossary</div><div class="sd">Plain-English definitions for every term in this guide</div></div>
+    <div class="glossary">
+      <div class="gitem">
+        <div class="gterm">Project</div>
+        <div class="gdef">A persistent workspace in claude.ai that holds context, uploaded files, custom instructions, and Skills. It remembers everything across every conversation. Share it with teammates by granting their Claude account access — it appears in their sidebar automatically. <strong>Private by default.</strong>
+        <em>Not the same as a Cowork Project — different concept, same word.</em></div>
+      </div>
+      <div class="gitem">
+        <div class="gterm blue">Skill</div>
+        <div class="gdef">A saved instruction set that teaches Claude a specific workflow — methodology, tone, output format, decision logic. Once a Skill lives in a Project, every team member gets the same behavior automatically. You build it once; it works every time for everyone.
+        <em>Examples: Ideation Framework, Morning Briefing, Creative Scope Calculator, CCO Deck Review</em></div>
+      </div>
+      <div class="gitem">
+        <div class="gterm green">Integration / MCP</div>
+        <div class="gdef">A live connection between Claude and an external tool. Claude doesn't just talk about Asana — with an active integration it can <strong>read tasks, take action, and update records</strong> in real time. Set up at the account level. MCP (Model Context Protocol) is the technical standard powering these connections.
+        <em>Currently connected: Asana, Slack, Notion. Coming: NetSuite, Microsoft 365</em></div>
+      </div>
+      <div class="gitem">
+        <div class="gterm orange">Artifact</div>
+        <div class="gdef">A functional output Claude builds that <strong>opens in a panel on the right side of your screen</strong>. Could be an interactive tool, formatted document, calculator, or template. Has a dropdown menu with Download, Add to Project, Copy, and Share options.
+        <em>If a side panel opens, it's an artifact. If it's text in the chat, it's not.</em></div>
+      </div>
+      <div class="gitem">
+        <div class="gterm purple">Sharing (in Claude)</div>
+        <div class="gdef">Granting someone access inside Claude — <strong>not attaching a file to an email</strong>. For a Project: enter their claude.ai account email in Project settings — the Project appears in their sidebar. For a chat: use the Share button to generate a link. Nothing to export or forward.
+        <em>Chats are private even inside shared Projects — share them separately if needed.</em></div>
+      </div>
+      <div class="gitem">
+        <div class="gterm">Claude Chat</div>
+        <div class="gdef">The main browser and mobile interface at claude.ai. Where most of the team works — writing, research, ideation, emails, recaps, scoping. Supports Projects, Skills, and live tool integrations. Think of it as ChatGPT with a real memory system and live connections to your actual tools.
+        <em>This is where you spend most of your Claude time.</em></div>
+      </div>
+      <div class="gitem">
+        <div class="gterm blue">Claude Cowork</div>
+        <div class="gdef">A desktop app that lets Claude operate your computer — opening apps, moving files, building decks, populating templates. You describe the task in plain English; it does the mechanical work. Download separately from claude.ai. Best for repeatable, clearly defined tasks.
+        <em>Not the same as Claude Chat — requires a separate download.</em></div>
+      </div>
+      <div class="gitem">
+        <div class="gterm green">Brand Guidelines in a Project</div>
+        <div class="gdef">When you upload a brand guidelines PDF to a Project, Claude reads and applies it to every response in that Project automatically — tone of voice, naming conventions, approved language, restrictions. Upload once; it holds permanently. This is the fix for AI outputs that feel completely off-brand.
+        <em>Even a one-page brand overview is meaningfully better than nothing.</em></div>
+      </div>
+      <div class="gitem">
+        <div class="gterm orange">Context</div>
+        <div class="gdef">Everything Claude knows going into a conversation — your instructions, uploaded files, past chats in a Project, and the current conversation. The more relevant context Claude has, the better and more specific the output. Projects exist specifically to make context persistent and shared across the team.</div>
+      </div>
+      <div class="gitem">
+        <div class="gterm">Live Connection / Web Search</div>
+        <div class="gdef">When web search is on, Claude can search the internet in real time — vendor pricing, product specs, recent news. Without it, Claude works from training knowledge, which has a cutoff date. Turn it on for any research where being current matters.
+        <em>Toggle in the chat interface. On by default in some Projects.</em></div>
+      </div>
+      <div class="gitem full">
+        <div class="gterm gray">MCP (Model Context Protocol)</div>
+        <div class="gdef">The technical standard that powers integrations — how Claude connects to and takes action inside external tools like Asana, Slack, and Microsoft 365. You don't need to understand how it works. When Claude says it's "connected" to a tool, MCP is what's doing that. Think of it as the pipe between Claude and your other software. Set up at the account level — not something individual users configure.
+        <em>If a connected tool isn't working as expected, the integration may need to be reconnected. Ask Ryan.</em></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-l">RedPeg Marketing — Internal Reference</div>
+  <div class="footer-r">Questions? Ask Ryan or start a chat with Claude</div>
+</div>
+
+</body>
+</html>

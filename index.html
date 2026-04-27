@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude — A Primer for a Former Colleague</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F3EDE5;
+  --surface: #ffffff;
+  --card: #FAF6F0;
+  --border: #E0D9CE;
+  --border-strong: #C9C0B2;
+  --red: #D42030;
+  --red-soft: rgba(212,32,48,.08);
+  --red-mid: rgba(212,32,48,.18);
+  --cyan: #00CED1;
+  --cyan-soft: rgba(0,206,209,.08);
+  --black: #111111;
+  --t1: #1A1A1A;
+  --t2: #4A4642;
+  --t3: #8A857F;
+  --t4: #B8B2AB;
+  --shadow: 0 1px 0 rgba(0,0,0,.04), 0 2px 8px rgba(0,0,0,.04);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--t1);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a { color: var(--red); text-decoration: none; border-bottom: 1px solid rgba(212,32,48,.3); transition: border-color .15s; }
+a:hover { border-color: var(--red); }
+
+/* HEADER */
+.banner {
+  background: var(--black);
+  color: var(--bg);
+  padding: 8px 32px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-align: center;
+}
+.banner span { opacity: .5; margin: 0 8px; }
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 48px 28px;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+.bb {
+  width: 56px; height: 56px;
+  background: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Anton', sans-serif;
+  font-size: 28px;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: .03em;
+}
+.h-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin-bottom: 4px;
+}
+.h-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 44px;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--t1);
+  margin-bottom: 8px;
+}
+.h-sub {
+  font-size: 15px;
+  color: var(--t2);
+  max-width: 720px;
+  font-weight: 300;
+}
+.h-sub em { color: var(--t1); font-style: normal; font-weight: 500; }
+
+/* TAB NAV */
+.tabs {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border-strong);
+  padding: 0 48px;
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  scrollbar-width: thin;
+}
+.tabs::-webkit-scrollbar { height: 4px; }
+.tabs::-webkit-scrollbar-thumb { background: var(--border); }
+
+.tab {
+  font-family: 'Anton', sans-serif;
+  font-size: 14px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--t3);
+  padding: 18px 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: color .15s;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+.tab:hover { color: var(--t1); }
+.tab.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+.tab .num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--t4);
+  margin-right: 8px;
+  font-weight: 500;
+}
+.tab.active .num { color: var(--red); opacity: .6; }
+
+/* PAGE */
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 48px 96px;
+}
+
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* TYPE */
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+h1 {
+  font-family: 'Anton', sans-serif;
+  font-size: 56px;
+  line-height: .98;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+  color: var(--t1);
+  margin-bottom: 18px;
+}
+h1 .accent { color: var(--red); }
+h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 30px;
+  line-height: 1.05;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--t1);
+  margin: 44px 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--t1);
+  margin: 28px 0 10px;
+}
+h4 {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--t3);
+  margin: 24px 0 8px;
+  font-weight: 500;
+}
+p {
+  font-size: 16px;
+  color: var(--t2);
+  margin-bottom: 14px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+p strong { color: var(--t1); font-weight: 600; }
+p em { color: var(--t1); font-style: italic; }
+
+ul, ol { margin: 6px 0 18px 22px; }
+li { font-size: 16px; color: var(--t2); margin-bottom: 8px; line-height: 1.6; font-weight: 300; }
+li strong { color: var(--t1); font-weight: 600; }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+
+/* INTRO LEDE */
+.lede {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--t1);
+  font-weight: 400;
+  margin: 0 0 28px;
+  max-width: 720px;
+}
+
+/* CALLOUTS */
+.callout {
+  background: var(--surface);
+  border-left: 3px solid var(--red);
+  padding: 18px 22px;
+  margin: 18px 0 22px;
+}
+.callout.cyan { border-left-color: var(--cyan); }
+.callout.dark { border-left-color: var(--black); background: var(--card); }
+.callout-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.callout.cyan .callout-label { color: #008C8E; }
+.callout.dark .callout-label { color: var(--t3); }
+.callout p { margin-bottom: 8px; font-size: 15px; }
+.callout p:last-child { margin-bottom: 0; }
+
+/* CARD GRID */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 18px 0 24px;
+}
+.grid.two { grid-template-columns: repeat(2, 1fr); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+}
+.card-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--t4);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.card-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--red);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.card.cyan .card-title { color: #008C8E; }
+.card.gray .card-title { color: var(--t1); }
+.card-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--t3);
+  margin-bottom: 12px;
+}
+.card-body {
+  font-size: 14px;
+  color: var(--t2);
+  line-height: 1.65;
+  font-weight: 300;
+  flex: 1;
+}
+.card-body strong { color: var(--t1); font-weight: 600; }
+.card-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--t3);
+}
+
+/* CODE BLOCK */
+pre, code {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+}
+pre {
+  background: var(--black);
+  color: #F3EDE5;
+  padding: 18px 22px;
+  margin: 14px 0 20px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+code {
+  background: var(--card);
+  color: var(--red);
+  padding: 1px 6px;
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+pre code {
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 14px;
+}
+th {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--t3);
+  font-weight: 500;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--card);
+  border-bottom: 2px solid var(--border-strong);
+}
+td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--t2);
+  vertical-align: top;
+  line-height: 1.5;
+  font-weight: 300;
+}
+td strong { color: var(--t1); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+
+/* STEP BLOCKS */
+.steps { margin: 16px 0 26px; }
+.step {
+  display: flex;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.step:last-child { border-bottom: none; }
+.step-num {
+  width: 32px; height: 32px;
+  background: var(--red);
+  color: #fff;
+  font-family: 'Anton', sans-serif;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  letter-spacing: .03em;
+}
+.step-body { flex: 1; }
+.step-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--t1);
+  margin-bottom: 4px;
+}
+.step-text {
+  font-size: 15px;
+  color: var(--t2);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* PHASE PILLS (adoption curve) */
+.phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin: 18px 0 24px;
+}
+.phase {
+  padding: 22px 20px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+.phase:last-child { border-right: none; }
+.phase-num {
+  font-family: 'Anton', sans-serif;
+  font-size: 14px;
+  color: var(--red);
+  letter-spacing: .05em;
+  margin-bottom: 6px;
+}
+.phase-name {
+  font-family: 'Anton', sans-serif;
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  margin-bottom: 8px;
+  line-height: 1.1;
+}
+.phase-quote {
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-style: italic;
+  color: var(--t2);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+.phase-body {
+  font-size: 13px;
+  color: var(--t2);
+  line-height: 1.55;
+  font-weight: 300;
+}
+.phase.you {
+  background: var(--red-soft);
+}
+.phase.you .phase-num { color: var(--red); }
+.phase.me {
+  background: linear-gradient(180deg, var(--cyan-soft), transparent);
+}
+.phase-tag {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background: var(--red);
+  color: #fff;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  font-weight: 500;
+}
+.phase.me .phase-tag { background: #008C8E; }
+
+/* INLINE WATCH CARD (videos dropped between paragraphs) */
+.watch {
+  background: var(--black);
+  color: var(--bg);
+  padding: 16px 18px 16px 14px;
+  margin: 22px 0 24px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-left: 3px solid var(--red);
+}
+.watch-icon {
+  width: 38px; height: 38px;
+  background: var(--red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  font-family: 'Anton', sans-serif;
+}
+.watch-body { flex: 1; min-width: 0; }
+.watch-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.watch-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 4px;
+  line-height: 1.35;
+}
+.watch-link {
+  color: #6FE3E5;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  border-bottom: 1px solid rgba(0,206,209,.3);
+  word-break: break-all;
+}
+.watch-link:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* MARQUEE LINK (Curiosity Catalog hero callout) */
+.marquee {
+  background: var(--red);
+  color: #fff;
+  padding: 22px 24px;
+  margin: 22px 0 26px;
+  display: block;
+  border: none;
+  text-decoration: none;
+  transition: background .15s;
+}
+.marquee:hover { background: #B81825; border: none; }
+.marquee-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: .8;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.marquee-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 22px;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  margin-bottom: 6px;
+}
+.marquee-sub {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.5;
+  opacity: .92;
+}
+.marquee-url {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  margin-top: 10px;
+  opacity: .85;
+  word-break: break-all;
+}
+
+/* RESOURCE LIST */
+.res {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.res-tag {
+  font-family: 'Anton', sans-serif;
+  font-size: 11px;
+  letter-spacing: .08em;
+  background: var(--black);
+  color: var(--bg);
+  padding: 4px 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.res-tag.video { background: var(--red); }
+.res-tag.pdf { background: #444; }
+.res-tag.link { background: var(--cyan); color: var(--black); }
+.res-tag.tool { background: #008C8E; color: #fff; }
+.res-body { flex: 1; }
+.res-title { font-weight: 600; color: var(--t1); margin-bottom: 3px; font-size: 15px; }
+.res-desc { font-size: 14px; color: var(--t2); line-height: 1.55; font-weight: 300; }
+.res-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--red);
+  margin-top: 4px;
+  word-break: break-all;
+  display: inline-block;
+}
+
+/* QUOTE / PULLQUOTE */
+.pull {
+  font-family: 'Fraunces', serif;
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--t1);
+  font-weight: 400;
+  border-left: 3px solid var(--red);
+  padding: 4px 0 4px 22px;
+  margin: 24px 0 28px;
+  font-style: italic;
+}
+.pull cite {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--t3);
+  font-style: normal;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+/* USE-CASE LIST */
+.use-list { margin: 16px 0 28px; }
+.use {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--red);
+  padding: 16px 20px;
+  margin-bottom: 10px;
+}
+.use-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--t1);
+  margin-bottom: 4px;
+}
+.use-body { font-size: 14px; color: var(--t2); line-height: 1.6; font-weight: 300; }
+.use-body em { font-family: 'DM Mono', monospace; font-style: normal; font-size: 12px; color: var(--t3); display: block; margin-top: 6px; }
+
+/* FOOTER */
+.footer {
+  background: var(--black);
+  color: var(--bg);
+  padding: 32px 48px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer .left { opacity: .85; }
+.footer .right { color: var(--cyan); opacity: .8; }
+
+/* RESPONSIVE */
+@media (max-width: 760px) {
+  .header { padding: 24px 22px; flex-direction: column; gap: 14px; }
+  .h-title { font-size: 32px; }
+  .tabs { padding: 0 22px; }
+  .page { padding: 32px 22px 64px; }
+  h1 { font-size: 38px; }
+  h2 { font-size: 24px; }
+  .grid, .grid.two { grid-template-columns: 1fr; }
+  .phases { grid-template-columns: 1fr; }
+  .phase { border-right: none; border-bottom: 1px solid var(--border); }
+  .phase:last-child { border-bottom: none; }
+}
+
+/* PRINT */
+@media print {
+  .tabs, .footer .right, .banner { display: none; }
+  .panel { display: block !important; page-break-after: always; }
+  body { background: #fff; }
+  .header { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="banner">CLAUDE — A PRIMER <span>•</span> FOR A FORMER COLLEAGUE <span>•</span> FROM RYAN</div>
+
+<header class="header">
+  <div class="bb">RY</div>
+  <div>
+    <div class="h-meta">Personal note · 2026 · From Ryan O'Connor</div>
+    <h1 class="h-title">A Primer on Claude<br>(For Someone Who Already Speaks ChatGPT)</h1>
+    <p class="h-sub">A walk-through of how Claude actually works in 2026 — the surfaces, the projects, the skills, the connectors, and the systems thinking I've built around it. <em>Built for you, hand-organized, takes about 30 minutes to read end-to-end.</em></p>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="welcome"><span class="num">00</span>Welcome</button>
+  <button class="tab" data-tab="setup"><span class="num">01</span>First, Some Settings</button>
+  <button class="tab" data-tab="getting-started"><span class="num">02</span>Getting Started</button>
+  <button class="tab" data-tab="surfaces"><span class="num">03</span>Three Surfaces</button>
+  <button class="tab" data-tab="projects"><span class="num">04</span>Projects</button>
+  <button class="tab" data-tab="skills"><span class="num">05</span>Skills &amp; Integrations</button>
+  <button class="tab" data-tab="brain"><span class="num">06</span>The Brain</button>
+  <button class="tab" data-tab="systems"><span class="num">07</span>Systems Thinking</button>
+  <button class="tab" data-tab="what-i-do"><span class="num">08</span>What I Use It For</button>
+  <button class="tab" data-tab="curve"><span class="num">09</span>The Curve</button>
+  <button class="tab" data-tab="resources"><span class="num">10</span>Resources &amp; Videos</button>
+</nav>
+
+<main class="page">
+
+<!-- 00 WELCOME -->
+<section class="panel active" id="welcome">
+  <div class="eyebrow">00 · Welcome</div>
+  <h1>Hey — <span class="accent">Read This Before You Open Claude Again.</span></h1>
+
+  <p class="lede">You and I have been riding the AI wave together for about three years — almost all of it inside ChatGPT, mostly as a chat box. This is me catching you up on what I've been building since you left RedPeg, because Claude is no longer just a chat window, and the way I work with it now is barely the same job.</p>
+
+  <div class="callout">
+    <div class="callout-label">What this is</div>
+    <p>A tabbed reference. Each tab is a chapter. You can read in order or jump around. It's long-ish on purpose — I'd rather give you the full picture once than send a dozen Slack messages over a year.</p>
+  </div>
+
+  <h3>Why I'm sending this</h3>
+  <p>You've been a ChatGPT power user since 2023. That's <em>more than enough</em> base context — most of the concepts here have a counterpart there. But three things have changed under the hood since you left:</p>
+  <ol>
+    <li><strong>The interface stopped mattering.</strong> The chat box is now one of three surfaces. The other two — Cowork and Code — operate your computer and your files directly.</li>
+    <li><strong>Context became persistent.</strong> Projects + Skills + Custom Instructions mean Claude doesn't reset between conversations. It remembers who you are and how you want to work.</li>
+    <li><strong>Tools became plumbing.</strong> Through MCP, Claude can read your SharePoint, your Asana, your Outlook, your Google Drive, your local folders. The work doesn't get pasted in anymore. The work gets <em>pointed at</em>.</li>
+  </ol>
+
+  <p>If you take only one thing from this primer, take this:</p>
+
+  <div class="pull">
+    Stop uploading. Start pointing.<br>
+    Stop chatting. Start briefing.<br>
+    Stop using AI. Start hiring it.
+    <cite>— The shift, in three lines</cite>
+  </div>
+
+  <h3>If you do nothing else right now, do these two things</h3>
+
+  <a class="marquee" href="https://red-peg-curiosity-catalog.vercel.app/" target="_blank" rel="noopener">
+    <div class="marquee-eyebrow">Open this on a laptop · 5 minutes</div>
+    <div class="marquee-title">RedPeg Curiosity Catalog</div>
+    <div class="marquee-sub">The live, scrollable companion to this primer. It's both the AI onboarding ramp <em>and</em> the visual version of the Curve. Built as the "why it matters" destination for our company-wide AI program. If you read nothing else here, click this.</div>
+    <div class="marquee-url">red-peg-curiosity-catalog.vercel.app</div>
+  </a>
+
+  <div class="watch">
+    <div class="watch-icon">▶</div>
+    <div class="watch-body">
+      <div class="watch-eyebrow">From AI Edges · YouTube · 12 min</div>
+      <div class="watch-title">beginner - start here. Claude 101</div>
+      <a class="watch-link" href="https://www.youtube.com/watch?v=ER7fnAZkayE" target="_blank" rel="noopener">youtube.com/watch?v=ER7fnAZkayE</a>
+    </div>
+  </div>
+
+  <h3>What you'll find in each tab</h3>
+  <table>
+    <thead><tr><th>Tab</th><th>What's in it</th></tr></thead>
+    <tbody>
+      <tr><td><strong>01 First, Some Settings</strong></td><td>Five toggles to flip on before anything else. Two minutes.</td></tr>
+      <tr><td><strong>02 Getting Started</strong></td><td>The shift in mental model. The single move that unlocks everything.</td></tr>
+      <tr><td><strong>03 Three Surfaces</strong></td><td>Chat, Cowork, Code — what each one is for.</td></tr>
+      <tr><td><strong>04 Projects</strong></td><td>Your always-on, already-briefed workspace. Probably the biggest unlock.</td></tr>
+      <tr><td><strong>05 Skills &amp; Integrations</strong></td><td>How you teach Claude your way of working — and how it connects to your tools.</td></tr>
+      <tr><td><strong>06 The Brain</strong></td><td>How I structured my own life as a folder of markdown files Claude can read.</td></tr>
+      <tr><td><strong>07 Systems Thinking</strong></td><td>Why Cowork (and beyond) is a step-change from chatting.</td></tr>
+      <tr><td><strong>08 What I Use It For</strong></td><td>Concrete examples — what's actually running in my world right now.</td></tr>
+      <tr><td><strong>09 The Curve</strong></td><td>The penny that doubles. Where we are on the macro AI curve, and where you are personally.</td></tr>
+      <tr><td><strong>10 Resources &amp; Videos</strong></td><td>The RedPeg onboarding PDFs, the Curiosity Catalog, AI Edges video links, MCP setup guide.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>How to read this</h3>
+  <p>You don't need to do anything while you read. Just read. At the end you'll know the shape of the thing. Then we can grab a coffee, you can show me what's confusing, and I'll set you up.</p>
+
+  <p>— Ryan</p>
+</section>
+
+<!-- 01 SETUP -->
+<section class="panel" id="setup">
+  <div class="eyebrow">01 · First, Some Settings</div>
+  <h1>Two Minutes Of Setup. <span class="accent">Then Everything Else Works Better.</span></h1>
+
+  <p class="lede">Before you do anything else — flip these on. They're buried in Settings and most people never find them. They're the difference between Claude knowing you and Claude restarting from zero every time.</p>
+
+  <h2>How to get there</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Click your initials</div>
+        <div class="step-text">Bottom-left corner of claude.ai (the circle with your initials). A menu pops up.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Click "Settings"</div>
+        <div class="step-text">You'll land on a tabbed settings page: General, Profile, Capabilities, Connectors, etc.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>General tab — Personal Preferences</h2>
+
+  <p>This is where you tell Claude how you want to be talked to. Tone, format, what to keep, what to avoid. It applies to <em>every</em> conversation, every Project, every surface. Set it once. Forget it.</p>
+
+  <div class="callout">
+    <div class="callout-label">The trick — narrate it, don't write it</div>
+    <p>You don't have to write this in a polished way. <strong>Open a chat with Claude and just talk.</strong> "Here's how I work. Here's what I hate when AI does. Here's the kind of writing I do. Here's how I want emails drafted." Then say: <em>"Now turn that into a Personal Preferences block I can paste into my Claude settings."</em> Sarah Perkins on our team did this in about 12 minutes — narrating into a chat — and ended up with a sharper preferences block than she would have written from scratch.</p>
+  </div>
+
+  <h3>What mine looks like (short version)</h3>
+  <p>For inspiration. Mine is longer than most people need — drawn from three years of figuring out where the AI's defaults clash with how I actually want to work. The condensed version:</p>
+
+  <pre><code>## Communication
+- Lead with the conclusion. Supporting detail follows.
+- Be concise. Don't restate the question.
+- Prose when sentences flow. Structure when the task is structured.
+
+## Tone
+- Professional and direct. Confident, no hedging — unless genuine
+  uncertainty exists, in which case name it plainly.
+- No "great question" or sycophancy. No unsolicited sign-offs.
+- Don't ask if I need anything else.
+
+## Formatting
+- Bold sparingly. No em dashes (use commas or regular dashes).
+- No emoji unless I use them first.
+
+## Research
+- Search online for anything that's not obviously settled knowledge.
+- Prefer primary sources, not aggregators.
+- If ambiguous, ask a short clarifying question. Don't fabricate.
+- When multiple options exist, recommend one — don't list neutrally.
+
+## When editing my writing
+- Preserve my voice. Fix what's broken; keep what's mine.
+- Keep hedging ("maybe," "I think," "kind of") — it's a feature.
+- Don't add transition words ("furthermore," "ultimately," etc.).
+- Don't replace specific nouns with general ones.
+- Don't construct jokes. Shrug humor only.</code></pre>
+
+  <p style="font-size: 13px; color: var(--t3); font-family: 'DM Mono', monospace;">[The full version is in my vault at <code>Shared/Custom Instructions — Paste Ready.md</code> — happy to send it as a starting point you can edit.]</p>
+
+  <h2>Capabilities tab — three switches to flip</h2>
+
+  <div class="grid two">
+    <div class="card">
+      <div class="card-tag">Toggle 1</div>
+      <div class="card-title">Search &amp; Reference Chats</div>
+      <div class="card-body">Lets Claude search across your past conversations and pull from them. Without this, every chat is amnesic. With it, Claude can say <em>"last week you decided X — does that still hold?"</em> <strong>Turn this on.</strong></div>
+    </div>
+    <div class="card">
+      <div class="card-tag">Toggle 2</div>
+      <div class="card-title">Generate Memory From Chat History</div>
+      <div class="card-body">Claude builds a running, structured memory of you — your work, your preferences, your projects — derived from the chats themselves. You don't have to spell everything out; it learns. <strong>Turn this on.</strong></div>
+    </div>
+    <div class="card">
+      <div class="card-tag">Toggle 3</div>
+      <div class="card-title">Start Import (from ChatGPT)</div>
+      <div class="card-body">If you have three years of ChatGPT history, you don't have to leave it behind. Click <strong>Start Import</strong>, follow the steps, and Claude pulls your past conversations in. Now the new Memory and Search-Chats features have actual material to work with. <strong>Do this once. Walk away. It runs in the background.</strong></div>
+    </div>
+  </div>
+
+  <div class="callout cyan">
+    <div class="callout-label">Why this matters more than it sounds</div>
+    <p>Three years of ChatGPT conversations is a lot of you. Names, projects, preferences, recurring questions. If you import them and turn on Memory + Search, Claude essentially walks into the relationship already knowing who you are. <strong>The difference is dramatic.</strong> The first chat after import won't feel like a new tool — it'll feel like a colleague who's been listening.</p>
+  </div>
+
+  <h2>Visuals — three more toggles, scroll down on the same screen</h2>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-tag">Toggle 4</div>
+      <div class="card-title">Artifacts</div>
+      <div class="card-body">Lets Claude open a side-panel for outputs that aren't just text — interactive tools, formatted docs, calculators, dashboards, downloadable PowerPoints, HTML files. <strong>Turn on.</strong></div>
+    </div>
+    <div class="card cyan">
+      <div class="card-tag">Toggle 5</div>
+      <div class="card-title">AI-Powered Artifacts</div>
+      <div class="card-body">Lets the artifact itself contain AI behavior — a chat widget on a page, a "regenerate this" button, a smart fill-in. The deep version of artifacts. <strong>Turn on.</strong></div>
+    </div>
+    <div class="card gray">
+      <div class="card-tag">Toggle 6</div>
+      <div class="card-title">Inline Visualizations</div>
+      <div class="card-body">Lets Claude render charts, diagrams, and small visual blocks directly in the chat instead of describing them in text. Massive quality-of-life upgrade for any analytical question. <strong>Turn on.</strong></div>
+    </div>
+  </div>
+
+  <div class="callout dark">
+    <div class="callout-label">If you do nothing else right now</div>
+    <p>Open Settings → Capabilities. Turn on Memory. Turn on Search Chats. Click Start Import for ChatGPT. Walk away. Come back tomorrow. <strong>Your Claude will already be smarter about you than your ChatGPT ever was.</strong></p>
+  </div>
+</section>
+
+<!-- 02 GETTING STARTED -->
+<section class="panel" id="getting-started">
+  <div class="eyebrow">02 · Getting Started</div>
+  <h1>The Shift From <span class="accent">Search Box to Staff Member.</span></h1>
+
+  <p class="lede">The fastest way to skip three years of plateauing on ChatGPT is to stop using AI like a search engine and start using it like a colleague. This chapter is the whole mental flip in one page.</p>
+
+  <h2>The mistake almost everyone makes</h2>
+  <p>For three years, the pattern most people fell into looks like this: open a chat tab, type a question, copy an answer, close the tab. Every conversation starts from zero. Every time, you re-explain who you are, what you do, what the brand is, what the project is. The AI is a vending machine. You insert a question. You receive an answer.</p>
+  <p>That's <strong>Phase 1</strong> on the adoption curve (see Tab 08). It's the floor. It's also where most people stay.</p>
+
+  <div class="callout">
+    <div class="callout-label">The single biggest unlock</div>
+    <p>Stop asking AI questions. <strong>Start briefing it like a smart person who just joined your team and needs context.</strong> The conversation gets longer. The output gets sharper. The value per session goes up — even though the volume goes down.</p>
+  </div>
+
+  <h2>The mental model that actually works</h2>
+
+  <p>I find it useful to think of Claude as <strong>a new hire who can read a thousand pages a minute, works nights and weekends, and never gets bored.</strong> On day one, you wouldn't hand them a stack of every file you've ever touched. You'd show them where things live. <em>"This is the client folder. This is where recaps go. This is the budget tracker. This is Asana."</em> Then you'd ask them to read in for a day and come back with a summary.</p>
+
+  <p>That's exactly what Claude is now. The new hire is Claude. The read-in is instant. The folders you already built are the onboarding doc.</p>
+
+  <h2>Three habits to install</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Brief, don't ask.</div>
+        <div class="step-text">Before you ask the question, tell Claude who you are, what you're working on, what the audience is, and what you've already tried. The prompt that starts <em>"I'm a VP at an experiential agency, drafting a proposal for a Fortune 500 spirits brand, here's the brief…"</em> beats <em>"write me a proposal"</em> by a factor of ten.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Point, don't paste.</div>
+        <div class="step-text">If the source material lives in a folder, channel, or app — point Claude at it. Don't screenshot a slide and paste it. Open the folder. Connect the tool. Let Claude read the source. (More on how, in Tab 04.)</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Iterate, don't accept.</div>
+        <div class="step-text">The first answer is a draft. Push back. <em>"Cut the marketing-speak."</em> <em>"Try it again, but for a CFO who hates buzzwords."</em> <em>"What did you assume that I didn't tell you?"</em> Three rounds gets you to something useful. One round usually doesn't.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Why Claude specifically</h2>
+  <p>Honest answer: ChatGPT, Claude, Gemini — at the model level they're all very good. The reason I work primarily in Claude in 2026 is the <em>operating system around the model</em>:</p>
+  <ul>
+    <li><strong>Projects</strong> are tighter and more useful than ChatGPT's Custom GPTs.</li>
+    <li><strong>Cowork</strong> (the desktop app) operates your computer — opens apps, moves files, populates templates — in a way nothing else does as well.</li>
+    <li><strong>Skills</strong> are a clean, packaged way to teach Claude a specific way of working that lives inside a project and is shared with anyone in it.</li>
+    <li><strong>MCP</strong> (the connector standard) makes it stupid-easy to wire Claude into Asana, SharePoint, Outlook, Slack, Notion, Google Drive — the actual stack you live in.</li>
+    <li><strong>Artifacts</strong> open in a side panel and are real downloadable files (HTML, PowerPoint, PDFs, code) — not just text in the chat.</li>
+  </ul>
+
+  <p>If you keep using ChatGPT, that's fine. The mental model is what matters. But the rest of this primer assumes Claude, because that's where I built everything.</p>
+
+  <div class="callout cyan">
+    <div class="callout-label">One sentence to remember</div>
+    <p>Claude is the world's fastest research assistant, the world's most patient reader, and a decent first-draft writer. It is not a strategist, a PM, or a creative lead. <strong>You are still all three.</strong> It accelerates judgment, it doesn't replace it.</p>
+  </div>
+
+  <h2>Stop driving. Start asking.</h2>
+
+  <p>One more analogy because this is the one that finally clicked for me.</p>
+
+  <p>The old way of using AI — the ChatGPT way most of us learned in 2023 — feels like driving. You think through every step. <em>"OK, first I need to find the brief. Then I'll paste in the budget. Then I'll ask it to compare. Then I'll copy that answer over to email and rephrase it."</em> You're routing the trip yourself, every time. You're a courier between tabs.</p>
+
+  <p>The new way is closer to being driven. <strong>You don't tell Claude how to get from A to B. You tell it where you want to end up.</strong></p>
+
+  <div class="pull">
+    Don't worry about <em>"how do I get from A to B."</em><br>
+    Just give it the data. Or better — don't even copy files in. Think:<br>
+    <em>"How do I hook Claude up to eat data on its own?"</em><br>
+    Then your only job is to tell it what you want.<br>
+    What you wish. What you're tired of.<br>
+    "Hey, this is a problem. Help me fix it."
+  </div>
+
+  <h3>The three sentences that replace 90% of prompting</h3>
+
+  <div class="grid two">
+    <div class="card">
+      <div class="card-tag">Voice 1</div>
+      <div class="card-title">"What I Want"</div>
+      <div class="card-body">State the destination. <em>"I want a one-pager I can hand to a CFO that explains why we're spending $40K on this."</em> <em>"I want a status update Sarah can scan in 90 seconds."</em> Skip the route. Claude figures out the route.</div>
+    </div>
+    <div class="card cyan">
+      <div class="card-tag">Voice 2</div>
+      <div class="card-title">"What I Wish"</div>
+      <div class="card-body"><em>"I wish I had a dashboard that showed me which clients are quiet this week."</em> <em>"I wish my recap notes wrote themselves."</em> Saying it as a wish gives Claude permission to suggest the shape, not just fill in the form.</div>
+    </div>
+    <div class="card gray">
+      <div class="card-tag">Voice 3</div>
+      <div class="card-title">"What I'm Tired Of"</div>
+      <div class="card-body"><em>"I'm tired of rewriting the same kind of follow-up email."</em> <em>"I'm tired of digging through SharePoint to find last quarter's deck."</em> Frustration is a great prompt — it gives Claude both a problem and a baseline to beat.</div>
+    </div>
+  </div>
+
+  <h3>The "hook it up to data" mindset</h3>
+
+  <p>The reflex from ChatGPT-land is to <em>copy and paste data into the chat</em>. That works, but it scales badly. Five minutes in, you're babysitting copy-paste.</p>
+
+  <p>The Claude reflex is different: <strong>before you do anything, ask "how can Claude get this data on its own?"</strong></p>
+
+  <ul>
+    <li>Folder of files? → Connect a SharePoint folder, or point Cowork at it.</li>
+    <li>Tasks? → Connect Asana. Claude reads the board.</li>
+    <li>Email thread? → Connect Outlook. Claude searches your inbox.</li>
+    <li>Meeting notes? → Drop them in a Project as a markdown file once. Claude has them forever.</li>
+    <li>Past conversations? → Turn on Memory + Search Chats (Tab 01). Claude remembers.</li>
+  </ul>
+
+  <p>Once the data is hooked up, your job changes. You're not feeding the AI. You're <em>directing</em> it. <em>"Read the last three months of Asana on this client and tell me where we keep dropping the ball."</em> <em>"Look at my inbox from this week and tell me which conversations I haven't closed."</em> The data was already there. You just stopped acting like a courier.</p>
+
+  <div class="callout">
+    <div class="callout-label">The shift in one line</div>
+    <p>Stop telling Claude <em>how</em>. Start telling it <em>what you want</em>, <em>what you wish</em>, or <em>what you're tired of</em>. Then make sure the data is hooked up so it can actually do something about it.</p>
+  </div>
+</section>
+
+<!-- 03 THREE SURFACES -->
+<section class="panel" id="surfaces">
+  <div class="eyebrow">03 · The Three Surfaces</div>
+  <h1>Chat, Cowork, Code — <span class="accent">One Brain, Three Bodies.</span></h1>
+
+  <p class="lede">Claude lives in three different places now. The model is the same. What changes is how much of your computer it can actually touch. Knowing which surface to open is half the battle.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-tag">Surface 1</div>
+      <div class="card-title">Claude Chat</div>
+      <div class="card-sub">claude.ai · browser + mobile</div>
+      <div class="card-body"><strong>What it is:</strong> The one that looks like ChatGPT. You type, Claude responds. <br><br><strong>Best for:</strong> Writing, research, brainstorming, drafting emails, reviewing decks. Most of your time will still happen here. <br><br><strong>What's different from ChatGPT:</strong> Projects, Skills, and live tool integrations all run inside the chat experience.</div>
+      <div class="card-foot">Where you spend most days.</div>
+    </div>
+    <div class="card cyan">
+      <div class="card-tag">Surface 2</div>
+      <div class="card-title">Claude Cowork</div>
+      <div class="card-sub">desktop app · macOS / Windows</div>
+      <div class="card-body"><strong>What it is:</strong> A desktop app that <em>operates your computer</em>. Opens apps. Moves files. Populates templates. Builds decks. <br><br><strong>Best for:</strong> Live questions about work happening right now. <em>"Pull every email from USAA this week and tell me what they're worried about."</em> <em>"Read the Asana board and draft a status update."</em> <br><br><strong>Why it matters:</strong> This is where Claude becomes a colleague, not a chat partner.</div>
+      <div class="card-foot">Free with your Claude plan. Download it.</div>
+    </div>
+    <div class="card gray">
+      <div class="card-tag">Surface 3</div>
+      <div class="card-title">Claude Code</div>
+      <div class="card-sub">terminal app · CLI</div>
+      <div class="card-body"><strong>What it is:</strong> A terminal app — yes, the black box with white text — that points Claude at a folder on your computer and works through it at volume. <br><br><strong>Best for:</strong> <em>"Read every recap in this folder and tell me what consistently went wrong."</em> <em>"Pull the total budget across all 2025 programs."</em> <em>"Rename every file in this folder to match our convention."</em> <br><br><strong>Honest take:</strong> It looks like a dev tool because it is one — but the moment you ask it to read 80 post-event recap PDFs and find the three things every client complained about, you stop caring.</div>
+      <div class="card-foot">Skip this for now. Come back when you're ready.</div>
+    </div>
+  </div>
+
+  <h2>Which one to open, when</h2>
+
+  <table>
+    <thead><tr><th>Task</th><th>Open this</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Quick draft of an email</td><td><strong>Chat</strong></td><td>30 seconds. Don't overthink it.</td></tr>
+      <tr><td>Email for a repeat client</td><td><strong>Project Chat</strong></td><td>The Project knows the client and the voice already.</td></tr>
+      <tr><td>Concept ideas for a program</td><td><strong>Project Chat</strong></td><td>Use a Skill, not a blank chat (see Tab 04).</td></tr>
+      <tr><td>Pull tasks from Asana</td><td><strong>Project Chat</strong></td><td>Asana integration runs there.</td></tr>
+      <tr><td>Build a deck content + outline</td><td><strong>Project Chat</strong></td><td>Build content first. Hand off to PowerPoint last.</td></tr>
+      <tr><td>Build the actual PowerPoint file</td><td><strong>Cowork</strong> or Chat with PowerPoint MCP</td><td>Cowork operates the file.</td></tr>
+      <tr><td>Organize and rename a shoot folder</td><td><strong>Cowork</strong></td><td>Repeatable file work. Cowork's strength.</td></tr>
+      <tr><td>Update a budget spreadsheet</td><td><strong>Cowork</strong></td><td>It opens Excel and edits live.</td></tr>
+      <tr><td>Read 80 PDFs and find a pattern</td><td><strong>Code</strong></td><td>Volume work. Worth the dev-tool look.</td></tr>
+      <tr><td>Something quick you'll throw away</td><td><strong>Chat</strong></td><td>Low-stakes. Don't formalize it.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout dark">
+    <div class="callout-label">Mental shortcut</div>
+    <p><strong>Chat is for thinking.</strong> <strong>Cowork is for doing.</strong> <strong>Code is for volume.</strong> If you only learn Chat + Cowork, you'll get 90% of the value.</p>
+  </div>
+
+  <div class="watch">
+    <div class="watch-icon">▶</div>
+    <div class="watch-body">
+      <div class="watch-eyebrow">From AI Edges · YouTube · the difference, visual</div>
+      <div class="watch-title">Claude Chat vs. Cowork? What are the differences</div>
+      <a class="watch-link" href="https://www.youtube.com/watch?v=56pN4nQmnk8" target="_blank" rel="noopener">youtube.com/watch?v=56pN4nQmnk8</a>
+    </div>
+  </div>
+</section>
+
+<!-- 03 PROJECTS -->
+<section class="panel" id="projects">
+  <div class="eyebrow">04 · Projects</div>
+  <h1>Projects: <span class="accent">A Workspace That Already Knows You.</span></h1>
+
+  <p class="lede">A Project is the single biggest difference between using Claude as a chatbot and using it as a teammate. Once you understand Projects, the rest of this primer makes sense.</p>
+
+  <h2>What a Project actually is</h2>
+
+  <div class="callout">
+    <div class="callout-label">Plain English</div>
+    <p>A Project is a persistent workspace in Claude that <strong>holds reference files, follows custom instructions, and remembers context</strong> every time someone opens it. Think of it as a team member who already knows the client, the brand, the tone, and how you work — without you re-explaining anything. Every chat you start inside a Project picks up all of that automatically.</p>
+  </div>
+
+  <p>Concretely, a Project contains:</p>
+  <ul>
+    <li><strong>Knowledge files.</strong> PDFs, Word docs, markdown — uploaded once. Brand guidelines. Past SOWs. Team roster. The working brief.</li>
+    <li><strong>Custom instructions.</strong> A persistent system prompt. <em>"You are a creative strategy partner for this client. Always write in this voice. Never use marketer vocabulary."</em></li>
+    <li><strong>Skills.</strong> Saved workflows that anyone in the Project can run on demand (more in Tab 04).</li>
+    <li><strong>Connected tools.</strong> Asana, Slack, Notion, etc. — wired in once, used in every chat.</li>
+    <li><strong>The chats themselves.</strong> Every conversation lives inside the Project, with the Project's context loaded automatically.</li>
+  </ul>
+
+  <h2>How I use Projects</h2>
+
+  <p>Right now I'm running 11 active Projects on the Claude Teams plan. The pattern I've landed on:</p>
+
+  <table>
+    <thead><tr><th>Project</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><strong>One per active client</strong></td><td>Brand guidelines, past work, current programs, voice. Anyone on the account team can be added.</td></tr>
+      <tr><td><strong>One per major internal initiative</strong></td><td>"RedPeg AI Onboarding," "Creative Pricing Guide," "RedPeg Brand 2026," etc.</td></tr>
+      <tr><td><strong>One personal "everything" Project</strong></td><td>My voice profile, target companies, side ventures, polymath patterns. The most-loaded sparring partner I have.</td></tr>
+      <tr><td><strong>One "Career Brain" Project</strong></td><td>Live job search, target roles, pipeline. Different scope from the personal one.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>The <em>"never re-brief"</em> payoff</h3>
+  <p>Inside a properly-loaded client Project, I don't re-explain anything. I open a chat and say: <em>"Draft a status update for the activation. Two weeks out. Renders approved. Waiting on fab quote."</em> The Project knows the client, the brand voice, the relationship, and what was discussed last week. The output is right on the first pass — not the third.</p>
+
+  <h3>The <em>"upload once, follow forever"</em> payoff</h3>
+  <p>The most common complaint about AI at any agency: <em>"it doesn't know our brand. Wrong tone. Generic language. Off-brand copy."</em> That's because nothing was loaded. Upload brand guidelines to a Project once, and Claude follows them on every response in that Project — tone, naming conventions, approved language, legal restrictions. Brief it once. It holds permanently.</p>
+
+  <h2>Sharing a Project</h2>
+
+  <div class="callout cyan">
+    <div class="callout-label">Important — this isn't email</div>
+    <p>When I say "share a Project," I don't mean send a file or copy a link. <strong>Sharing in Claude means giving someone access so the Project appears directly in their Claude account</strong> — like adding someone to a shared Google Drive folder. They open Claude, the Project is in their sidebar. No attachments. No download. Nothing to forward.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Open the Project in Claude</div>
+        <div class="step-text">In the left sidebar at claude.ai, find the Project and click in.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Open Project Settings → Manage Members</div>
+        <div class="step-text">Look for "Manage Project" or the settings icon near the top of the Project view.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Enter their Claude account email</div>
+        <div class="step-text">This is <em>not</em> drafting an email. It's granting their Claude account access to this Project. The Project appears in their Claude sidebar the next time they log in.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">They open Claude — done</div>
+        <div class="step-text">The Project is in their sidebar. Shared files, instructions, and Skills are immediately available. <strong>Their individual chats are still private</strong>, even inside the shared Project.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>What's shared vs. private</h3>
+  <table>
+    <thead><tr><th>Inside a Project</th><th>Shared?</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Project instructions</td><td><strong>Yes</strong></td><td>All members get them automatically.</td></tr>
+      <tr><td>Uploaded files (briefs, brand)</td><td><strong>Yes</strong></td><td>Shared with everyone in the Project.</td></tr>
+      <tr><td>Skills</td><td><strong>Yes</strong></td><td>Available to every member.</td></tr>
+      <tr><td>Connected tools (Asana etc.)</td><td><strong>Yes</strong></td><td>Connections persist project-wide.</td></tr>
+      <tr><td>Individual chats</td><td><strong>Private</strong></td><td>Each member's chats are private to them by default.</td></tr>
+      <tr><td>Cowork automations</td><td><strong>No</strong></td><td>Local to the machine where Cowork is installed.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The .md file pattern (a preview)</h2>
+  <p>One of the highest-leverage habits I've built: I write the Project's "memory" as a folder of <code>.md</code> files (markdown), not as Word docs or Google Docs. Markdown is plain text. Claude reads it cleanly. Headings work as structure. Wikilinks (<code>[[Like This]]</code>) cross-reference between files.</p>
+  <p>I'll go deep on this in Tab 05 — but for now: <strong>your future Project knowledge base should be markdown files in a folder, not a stack of PDFs</strong>.</p>
+</section>
+
+<!-- 04 SKILLS & INTEGRATIONS -->
+<section class="panel" id="skills">
+  <div class="eyebrow">05 · Skills &amp; Integrations</div>
+  <h1>Skills Teach Claude <span class="accent">Your Way of Working.</span></h1>
+
+  <p class="lede">A Skill is a tiny packaged instruction set you drop into a Project. Once it's there, anyone in that Project gets the same output quality without re-briefing. Integrations are how Claude reaches into your real tools to do real work. They're related — but different jobs.</p>
+
+  <h2>What a Skill is</h2>
+  <div class="callout">
+    <div class="callout-label">Plain English</div>
+    <p>A <strong>Skill</strong> is a saved instruction set that teaches Claude a specific workflow — methodology, tone, output format, decision logic — for a recurring task. Drop it into a Project once; everyone in the Project gets the same behavior automatically, every time.</p>
+  </div>
+
+  <p>Examples I've built or installed for the RedPeg team:</p>
+
+  <div class="grid two">
+    <div class="card">
+      <div class="card-title">RedPeg Ideation</div>
+      <div class="card-sub">redpeg-ideation.skill</div>
+      <div class="card-body">RedPeg's ideation framework, packaged. Claude runs the same brainstorm process the creative leads run. Structured, grounded in the brief, force-ranked against our service lanes. <em>Use when:</em> you have a new program to concept.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">CCO Deck Review</div>
+      <div class="card-sub">cco-deck-review.skill</div>
+      <div class="card-body">Chief Creative Officer-level deck notes. Story flow, slide-by-slide feedback, what to cut, what's missing, where the argument breaks. <em>Use when:</em> before a client review. 10 minutes of work saves a round of revisions.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">No-Pitch-Wins</div>
+      <div class="card-sub">no-pitch-wins.skill</div>
+      <div class="card-body">Blair Enns's <em>Win Without Pitching</em> mindset, applied. Claude plays a creative strategy consultant trained in Enns's framework — paid diagnostics over free pitching, expert positioning over vendor positioning. <em>Use when:</em> reviewing a proposal or RFP.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Grill-Me</div>
+      <div class="card-sub">grill-me.skill</div>
+      <div class="card-body">Stress-test mode. You describe a plan. Claude grills you — hard questions, edge cases, devil's advocate. <em>Use when:</em> right before a client meeting and you want every weak spot surfaced first.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Session Handoff</div>
+      <div class="card-sub">session-handoff.skill</div>
+      <div class="card-body">Claude reads the session you just had and produces a clean handoff doc — what happened, what was decided, what's open. <em>Use when:</em> ending a session another person (or future you) will pick up.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Morning Briefing</div>
+      <div class="card-sub">redpeg-morning-briefing.skill</div>
+      <div class="card-body">Pulls live Asana tasks, OOO/travel, Slack overnights, Outlook + Teams, and delivers a VP-level day-by-day stand-up dashboard as an HTML file. <em>Use when:</em> first thing in the morning. I run this every day.</div>
+    </div>
+  </div>
+
+  <p>The point isn't the specific skills. The point is the <em>pattern</em>: anything you do more than three times — package it as a Skill. Now everyone gets your best version of it, not a generic AI version.</p>
+
+  <div class="watch">
+    <div class="watch-icon">▶</div>
+    <div class="watch-body">
+      <div class="watch-eyebrow">From AI Edges · YouTube · steal these</div>
+      <div class="watch-title">15 Claude Skills</div>
+      <a class="watch-link" href="https://www.youtube.com/watch?v=0bRxpRupE5Y" target="_blank" rel="noopener">youtube.com/watch?v=0bRxpRupE5Y</a>
+    </div>
+  </div>
+
+  <h2>What an Integration (MCP) is</h2>
+
+  <div class="callout cyan">
+    <div class="callout-label">Plain English</div>
+    <p>An <strong>Integration</strong> is a live connection between Claude and an external tool. Claude doesn't just <em>describe</em> what's in Asana — with the integration on, Claude <strong>reads tasks, updates records, posts comments</strong> in real time. The technical standard powering this is called <strong>MCP (Model Context Protocol)</strong>. You don't need to know how it works. You just need to know that "MCP" means "Claude can reach into this tool."</p>
+  </div>
+
+  <p>What's wired into RedPeg's Claude account today:</p>
+  <ul>
+    <li><strong>Asana</strong> — pull task lists, status, due dates, build workbacks</li>
+    <li><strong>Slack</strong> — search channels, summarize threads, draft replies</li>
+    <li><strong>Notion</strong> — read pages and databases</li>
+    <li><strong>Microsoft 365</strong> — Outlook, Teams, SharePoint, OneDrive (live)</li>
+    <li><strong>Google Drive</strong> — read documents, sheets, folders</li>
+    <li><strong>Web search</strong> — real-time, for live pricing and current research</li>
+  </ul>
+
+  <p>The mental shift: <em>"I have a question about Asana"</em> stops meaning <em>"open Asana"</em> and starts meaning <em>"ask Claude."</em> The work is the same. The interface gets thinner.</p>
+
+  <h2>Custom MCP servers — where this gets interesting</h2>
+  <p>The standard's open. Anyone can build a custom MCP server that exposes any data source to any Claude surface. I built one for my Brain vault. It exposes 11 tools: <code>brain_search</code>, <code>brain_read</code>, <code>brain_voice_profile</code>, <code>brain_idea_append</code>, etc. Now in any Claude session I can ask <em>"what did I say about Openbank F1 last quarter?"</em> and Claude reads straight from my vault.</p>
+
+  <pre><code>{
+  "mcpServers": {
+    "brain": {
+      "command": "/opt/anaconda3/bin/python3",
+      "args": ["/Users/ryan/Desktop/Brain/Tools/brain_mcp.py"]
+    }
+  }
+}</code></pre>
+
+  <p>That's the entire config. Drop it in <code>~/.claude.json</code>, restart, and you have a personal-knowledge MCP. The same pattern works for any internal data store — a CRM, a private wiki, a Postgres database. It's the most powerful and most underused feature of the whole system.</p>
+
+  <div class="callout dark">
+    <div class="callout-label">Quick distinction (paste this somewhere)</div>
+    <p><strong>Skill</strong> = teaches Claude how to <em>think</em> and <em>respond</em>. Lives in a Project.<br>
+    <strong>Integration / MCP</strong> = lets Claude <em>reach into a tool</em> and take action. Lives at the account or app level.<br>
+    <strong>Plugin</strong> = not a Claude word. If you used ChatGPT plugins, MCP integrations are the grown-up version.</p>
+  </div>
+</section>
+
+<!-- 05 THE BRAIN -->
+<section class="panel" id="brain">
+  <div class="eyebrow">06 · The Brain</div>
+  <h1>The Brain: <span class="accent">My Life as Markdown.</span></h1>
+
+  <p class="lede">This is the part most people don't do — and the part that 10x's everything else. Over the last year I rebuilt my entire working memory as a folder of plain-text markdown files. Claude reads them. The Brain is the source of truth. Everything downstream — Projects, Skills, scripts — points at it.</p>
+
+  <div class="callout cyan">
+    <div class="callout-label">Read this first — pacing</div>
+    <p>This whole tab is the <em>destination</em>, not the starting line. Don't try to set up a Brain on day one. <strong>Watch the AI Edges videos first (Tab 10). Get comfortable with Settings, Projects, and one Skill.</strong> The Brain is what you build around month three, when you've felt the friction of "where does this live?" enough times to want a real answer.</p>
+    <p>When you're ready, we'll figure out where your <code>.md</code> files actually live — most likely a synced OneDrive or SharePoint folder so it's accessible to both Claude Cowork on the desktop and a shared Claude Project for the team. <strong>I'll set this up with you when the time comes; don't worry about it now.</strong></p>
+  </div>
+
+  <h2>Why markdown</h2>
+  <p>Word docs and Google Docs are bad for AI. They're heavy, they have layout bloat, they don't cross-reference, and they break version control. <strong>Markdown is plain text.</strong> Light, fast to read, easy to diff, parses cleanly into Claude. Headings (<code>#</code>, <code>##</code>) become structure. Wikilinks (<code>[[Like This]]</code>) become cross-references. Frontmatter at the top becomes metadata Claude can filter on.</p>
+
+  <p>Once your most important reference material is in markdown, you can:</p>
+  <ul>
+    <li>Upload it directly into a Project's knowledge.</li>
+    <li>Point Claude Code at the folder and ask questions across the whole thing.</li>
+    <li>Expose it via MCP so any Claude session reads from it live.</li>
+    <li>Edit it in any text app (Obsidian, VS Code, plain TextEdit) — no lock-in.</li>
+  </ul>
+
+  <h2>How my Brain is structured</h2>
+
+  <pre><code>Brain/
+├── Home.md                         ← table of contents
+├── How to Use Your Brain.md        ← orientation
+├── Personal/
+│   ├── Career/                     ← target companies, applications, portfolio
+│   ├── Projects/                   ← side ventures (Lantern &amp; Fox, Curio, etc.)
+│   ├── Insights/                   ← Polymath Map, How You Work, Your POV
+│   ├── Ryan OS.md                  ← synthesis of 3,346 conversations
+│   └── Skill Map.md
+├── RedPeg/
+│   ├── Projects/                   ← 10 active projects (each a folder)
+│   ├── Clients/                    ← 24 per-client pages
+│   ├── Team/                       ← Roster with Asana GIDs, AI adoption curve
+│   ├── Strategy/                   ← brand vision, voice, operating model
+│   └── Operations/                 ← Utilization, HR, Office
+├── Shared/                         ← voice profile, custom instructions, idea bank
+├── Tools/                          ← Python scripts + Claude Skills
+├── Archive/                        ← 3,346 historical conversations (tagged + linked)
+├── _raw/                           ← script cache (machine food)
+├── _share/                         ← outbox for PDFs &amp; HTML I send out
+└── _upload/                        ← pre-packaged Claude Project bundles</code></pre>
+
+  <h3>The numbers</h3>
+  <table>
+    <thead><tr><th>Stat</th><th>Count</th></tr></thead>
+    <tbody>
+      <tr><td>Historical conversations (Claude + ChatGPT)</td><td>3,346</td></tr>
+      <tr><td>LLM-enriched with summaries + rich tags</td><td>572</td></tr>
+      <tr><td>Active Claude projects</td><td>11</td></tr>
+      <tr><td>Auto-built client pages</td><td>24</td></tr>
+      <tr><td>Activation concepts catalogued</td><td>216</td></tr>
+      <tr><td>"What if" ideas extracted</td><td>1,564</td></tr>
+      <tr><td>Skill areas mapped</td><td>14</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The naming convention (this is half the work)</h2>
+
+  <p>The dirty secret nobody tells you: <strong>Claude is only as good as your file names.</strong> If your folder looks like <em>final_v3.pptx</em> and <em>Deck_REAL_FINAL.pptx</em> and <em>notes (1).docx</em>, Claude struggles — not because it can't read the files, but because it can't tell which is which without opening all of them.</p>
+
+  <p>The pattern I use: <strong>client, date, program, doc type</strong>, separated by underscores.</p>
+
+  <pre><code>Nike_2026-05_CVTS-EHQ_Recap.pdf
+Marriott_2026-02_SnowLeague_Budget-v2.xlsx
+USAA_2026-03_Activation_SOW.docx
+Meta_2026-Q1_StatusUpdate_Notes.md</code></pre>
+
+  <p>Why this order:</p>
+  <ul>
+    <li><strong>Client first</strong> — everything for a client sorts together. Claude knows the context without you saying it.</li>
+    <li><strong>Date next (YYYY-MM)</strong> — chronological sort. Year-month, always. Computers don't know months — they know numbers.</li>
+    <li><strong>Program name</strong> — so you can tell the Snow League from the Bonvoy Moments pilot.</li>
+    <li><strong>Doc type at the end</strong> — Brief, Budget, SOW, Recap, Deck, Notes. One word. Same word every time.</li>
+  </ul>
+
+  <p>Four tokens. If you name a file that way, you can find it in three seconds — and so can Claude. <strong>A file in the right folder with the right name is already half-searched.</strong></p>
+
+  <h2>Frontmatter — metadata Claude can read</h2>
+  <p>Every meaningful markdown file in my vault starts with a few lines of YAML frontmatter:</p>
+
+  <pre><code>---
+title: "Nike CVTS"
+type: client
+status: active
+captured: 2026-04-16
+updated: 2026-04-25
+tags: [nike, automotive, ehq, activation]
+---</code></pre>
+
+  <p>This is the part most people skip. It's also the part Claude uses most. <em>"List every active client."</em> <em>"What did I update this week?"</em> <em>"Show me everything tagged 'pricing'."</em> Frontmatter makes those queries trivial.</p>
+
+  <div class="callout">
+    <div class="callout-label">If you do nothing else from this primer</div>
+    <p>Take one folder you actually use — the most active client, the most recent project — and rename twenty files using the pattern. Move them into 4-5 subfolders (<code>Briefs/</code>, <code>Budgets/</code>, <code>Recaps/</code>, <code>Decks/</code>, <code>Notes/</code>). Then point Claude at it and ask one question. The answer will be either great or bad — and if it's bad, it's because your files aren't labeled yet. That's feedback, not failure. Fix two more files. Ask again.</p>
+  </div>
+</section>
+
+<!-- 06 SYSTEMS THINKING -->
+<section class="panel" id="systems">
+  <div class="eyebrow">07 · Systems Thinking</div>
+  <h1>Cowork Is Where <span class="accent">Chatting Becomes Engineering.</span></h1>
+
+  <p class="lede">If Tab 03 was the workspace and Tab 04 was the toolbox, this tab is the worldview. Cowork (and the Brain pattern, and MCP servers) is where you stop chatting with AI and start building systems on top of it. This is where the leverage is.</p>
+
+  <h2>The mental flip</h2>
+
+  <p>Chatting is one input → one output. You ask. It answers. The transaction ends.</p>
+  <p>Systems are inputs that <em>compound</em>. Once you've taught Claude how to do a thing once, the next person doesn't need to teach it. Once you've pointed Claude at a folder, you don't need to re-point. Once you've packaged a Skill, the methodology doesn't drift.</p>
+
+  <div class="pull">
+    The bottleneck in most organizations right now isn't AI capability.<br>
+    The models are extraordinary. The bottleneck is the mental model people bring to them.
+    <cite>— Something I've said too many times to count</cite>
+  </div>
+
+  <h2>Three system patterns I run today</h2>
+
+  <h3>1. The Morning Briefing</h3>
+  <p>Every morning, I run a single command. Claude pulls live data from:</p>
+  <ul>
+    <li>Asana (today's creative-board tasks, OOO/travel from the Creative Calendar)</li>
+    <li>Slack (overnight activity in client channels)</li>
+    <li>Outlook (overnight client emails)</li>
+    <li>Teams (overnight DMs and channel activity)</li>
+  </ul>
+  <p>...and produces a <strong>VP-level dashboard</strong> as an HTML file: plain-language summary, day-by-day stand-up view, anything urgent flagged. The whole thing is a Skill. The Skill takes about 90 seconds to run. Doing this manually used to take me 45 minutes and I'd still miss things.</p>
+
+  <h3>2. The Pitch Accelerator</h3>
+  <p>One Python script in <code>Tools/pitch_accelerator.py</code>. Pass it a brief in plain English. It produces a starter pitch deck — outline, key points, named concept, 3-5 activation ideas pulled from the 216 catalogued in my Activation Library, sample slides — saved as an HTML file in <code>_share/pitches/</code>. It's not the final deck. It's the equivalent of getting an associate strategist to do a 4-hour first pass before you sit down with it.</p>
+
+  <h3>3. The Brain MCP</h3>
+  <p>Already covered above (Tab 04). The Brain vault is exposed to every Claude surface I use — Desktop, Code, Cowork — through one MCP config. Search, read, append. Idea capture goes back into the vault. Daily logs go back into the vault. The vault stays alive.</p>
+
+  <h2>Why this is the real unlock</h2>
+
+  <p>None of the three patterns above is conceptually advanced. They're all just "do the thing once, save it, run it again." The difference is mindset:</p>
+
+  <table>
+    <thead><tr><th>Chatting mindset</th><th>Systems mindset</th></tr></thead>
+    <tbody>
+      <tr><td>"Let me ask Claude this question."</td><td>"How would I have Claude do this every Monday?"</td></tr>
+      <tr><td>"I'll paste the brief in."</td><td>"The brief lives in a folder. Point Claude there."</td></tr>
+      <tr><td>"I told Claude my voice rules."</td><td>"My voice rules are in a Skill. Claude follows them by default."</td></tr>
+      <tr><td>"This conversation went well — let me copy it."</td><td>"This conversation went well — let me package the methodology."</td></tr>
+      <tr><td>"I'll re-explain the project to Claude."</td><td>"The Project knows the project."</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The architecture, drawn rough</h2>
+
+  <pre><code>                    ┌─────────────────────────────┐
+                    │      THE BRAIN (vault)      │
+                    │   markdown + YAML metadata  │
+                    └─────────────┬───────────────┘
+                                  │
+              ┌───────────────────┼───────────────────┐
+              │                   │                   │
+        ┌─────▼──────┐      ┌─────▼──────┐      ┌─────▼──────┐
+        │   MCP      │      │  Projects  │      │   Skills   │
+        │ (live read)│      │ (knowledge)│      │ (workflow) │
+        └─────┬──────┘      └─────┬──────┘      └─────┬──────┘
+              │                   │                   │
+              └───────────────────┼───────────────────┘
+                                  │
+                  ┌───────────────┼───────────────┐
+                  │               │               │
+              ┌───▼───┐       ┌───▼───┐       ┌───▼───┐
+              │ Chat  │       │Cowork │       │ Code  │
+              └───────┘       └───────┘       └───────┘</code></pre>
+
+  <p>The model on its own is a brain in a jar. The architecture around it — Brain → Projects → Skills → Surfaces — is what makes it useful at the speed I work.</p>
+
+  <div class="callout cyan">
+    <div class="callout-label">The honest version</div>
+    <p>Most people who plateau on AI plateau because they keep using it as Chat. The graduation move is realizing you can <strong>save, share, and run</strong> what works — turning a one-off conversation into infrastructure. That's the difference between "I use AI" and "I work in an AI-first system."</p>
+  </div>
+</section>
+
+<!-- 07 WHAT I USE IT FOR -->
+<section class="panel" id="what-i-do">
+  <div class="eyebrow">08 · What I Use It For</div>
+  <h1>What's Actually <span class="accent">Running In My World Right Now.</span></h1>
+
+  <p class="lede">Concrete is more useful than theoretical. Here's what's actively shipping or running through Claude in my day-to-day in April 2026 — agency, personal, and side ventures.</p>
+
+  <h2>Inside RedPeg</h2>
+
+  <div class="use-list">
+    <div class="use">
+      <div class="use-title">RedPeg AI Onboarding (Q2 company rock)</div>
+      <div class="use-body">I'm the internal AI program lead at RedPeg now. The whole company-wide AI program — the kickoff email, the adoption tracker ("Push the Limit"), the onboarding pack for PMs and producers, the starter Skills, the Cowork plugin, the PDF guides — it's all run through Claude Projects.
+      <em>Files: Welcome-to-Claude-Quick-Start.pdf · How to Onboard Claude at RedPeg.pdf · redpeg-claude-kickoff.md · Starter Skills for the RedPeg Team.pdf</em></div>
+    </div>
+    <div class="use">
+      <div class="use-title">RedPeg Brand Bible 2026 — "AI Thinks It. We Build It."</div>
+      <div class="use-body">The 2026 rebrand: as AI commoditizes creative strategy, RedPeg's durable advantage is the physical execution layer between brief and reality. Three named service lanes (Live Event Production, Employee Experience, Music Partnerships through Deep Cuts). Delivered as a 24-page navigable HTML brand bible. The whole thing was structured, drafted, and iterated in Claude.</div>
+    </div>
+    <div class="use">
+      <div class="use-title">Creative Pricing &amp; Scoping Tool</div>
+      <div class="use-body">Internal scoping calculator — three program tiers, 57 tasks across 12 categories, live cost calculator with editable rates. Built from industry benchmarking against Jack Morton, GPJ, Geometry, Inspira. Surfaced ~11 tasks RedPeg performed but didn't scope. Fixes the under-scoping problem at the contracting layer.</div>
+    </div>
+    <div class="use">
+      <div class="use-title">The Morning Briefing</div>
+      <div class="use-body">Every morning. Claude pulls Asana + Outlook + Slack + Teams and gives me a VP-level dashboard. 90 seconds vs. the 45 minutes it used to take me. Skill is named <code>redpeg-morning-briefing</code>. Bundled with the 15-skill Cowork pack.</div>
+    </div>
+  </div>
+
+  <h2>On the personal side</h2>
+
+  <div class="use-list">
+    <div class="use">
+      <div class="use-title">Career Manager — non-linear job search OS</div>
+      <div class="use-body">Personal Claude Project + interactive HTML dashboard. Pulls Workday postings, scores them against my profile, tracks 42 target companies and 12 role titles. The fit-score logic and the voice rules for outreach all live in instructions; the live company list lives in a markdown file Claude re-reads each session.
+      <em>Live at: Personal/Career/career-manager.html</em></div>
+    </div>
+    <div class="use">
+      <div class="use-title">Curio Studio — four sub-projects</div>
+      <div class="use-body"><strong>The Ladder That Isn't</strong> — interactive editorial dashboard about American wealth (live: <em>ladder-mu.vercel.app</em>). <strong>Style Sync</strong> — AI moodboard tool, replaces hand-pulled Pinterest references (<em>style-sync-eight.vercel.app</em>). <strong>RedPeg Scoping Tool</strong>. <strong>Career Manager</strong>. All four were vibe-coded with Claude as the primary engineering partner.</div>
+    </div>
+    <div class="use">
+      <div class="use-title">Lantern &amp; Fox — D2C heirloom story kit</div>
+      <div class="use-body">Side venture launching 2027. A wooden lantern, a fox token, a deck of prompt cards, paired with an AI story engine that turns a child's name and the night's prompt into a fresh illustrated bedtime chapter. The brand operating system — supply chain, email, IG templates, analytics — all runs through one Brain-driven workflow. Live placeholder at <em>lanternandfox.com</em>.</div>
+    </div>
+    <div class="use">
+      <div class="use-title">Gift.Script — novel + Ocelus ARG</div>
+      <div class="use-body">Long-form fiction project. The voice rules, character bibles, and chapter outlines live in markdown in the Brain. Claude is the writing-room sparring partner. Voice consistency across chapters comes from the saved voice profile, not from re-explaining tone every time.</div>
+    </div>
+    <div class="use">
+      <div class="use-title">Frontiers — essays</div>
+      <div class="use-body">Recent essays drafted with Claude as editor: <em>The Employee Is the Audience Nobody Is Building For</em> (LinkedIn, April 2026), <em>The Contract You Didn't Know You Signed</em>, <em>The Ladder That Isn't</em>, <em>The New Moore's Law</em>. Each is a markdown draft → Claude review → human pass → publish. The voice profile keeps me sounding like me, not like AI.</div>
+    </div>
+  </div>
+
+  <div class="watch">
+    <div class="watch-icon">▶</div>
+    <div class="watch-body">
+      <div class="watch-eyebrow">From AI Edges · YouTube · a tease for the future</div>
+      <div class="watch-title">Claude Design. ooof… its good. And is a tease for the future.</div>
+      <a class="watch-link" href="https://www.youtube.com/watch?v=KlPxWaY91rE" target="_blank" rel="noopener">youtube.com/watch?v=KlPxWaY91rE</a>
+    </div>
+  </div>
+
+  <h2>What it doesn't do</h2>
+  <p>Worth saying plainly because the temptation runs the other way:</p>
+  <ul>
+    <li>Claude doesn't send a client email without me reviewing it. Ever. It drafts; I send.</li>
+    <li>Claude doesn't make a pricing decision. It pulls every past SOW and tells me what we charged. I decide what to charge next.</li>
+    <li>Claude doesn't replace thinking through a creative problem. It's a research layer and a first-draft layer. The thinking is still mine.</li>
+    <li>Claude doesn't understand a client relationship the way I do. It reads the files. It doesn't sit in the room.</li>
+  </ul>
+</section>
+
+<!-- 09 THE CURVE -->
+<section class="panel" id="curve">
+  <div class="eyebrow">09 · The Curve</div>
+  <h1>Two Curves. <span class="accent">One Macro, One Personal.</span></h1>
+
+  <p class="lede">There's a curve we're all on (the one AI is climbing right now), and a curve <em>you're</em> on (the one your personal use is climbing). Both are exponential. Both feel slow until they don't. This tab explains both.</p>
+
+  <h2>Part one — start with a penny</h2>
+
+  <p>The classic thought experiment: would you rather take $1 million today, or a penny that doubles for 30 days?</p>
+
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-num">DAYS 1–10</div>
+      <div class="phase-name">Slow</div>
+      <div class="phase-quote">"This is fine I guess?"</div>
+      <div class="phase-body">By day 10, the penny has grown to about <strong>$5</strong>. Useful, but not life-changing. You start to wonder if you made the wrong call.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">DAYS 11–20</div>
+      <div class="phase-name">Quiet Acceleration</div>
+      <div class="phase-quote">"Wait, this is something."</div>
+      <div class="phase-body">By day 20, the penny is around <strong>$5,000</strong>. The progress is real, but the room hasn't caught on. The early adopters are building real things while everyone else is still posting about the curve.</div>
+    </div>
+    <div class="phase you">
+      <div class="phase-tag">We are here</div>
+      <div class="phase-num">DAYS 21–30</div>
+      <div class="phase-name">Vertical</div>
+      <div class="phase-quote">"How did this happen so fast?"</div>
+      <div class="phase-body">By day 30, the penny has compounded to <strong>$5,368,709.12</strong>. The last 10 days produced 99.9% of the value. Anyone not already on the curve is now permanently behind.</div>
+    </div>
+  </div>
+
+  <h3>Are we on day 10 of AI, or day 20?</h3>
+  <p>The honest answer: somewhere between 17 and 22. The first decade of useful AI happened in 2023-2024. The compounding stretch is happening now. <strong>The last 10 days of the penny — where 99.9% of the value lands — is the back half of this decade.</strong> Anyone treating AI like a tool to learn "eventually" is treating it like a day-10 problem when it's actually a day-20 problem. The ramp from "interesting" to "industry-defining" is shorter than every previous tech curve we've lived through.</p>
+
+  <p>I built a live site that walks through both halves of this — the macro curve <em>and</em> the on-ramp into AI itself. It's the RedPeg Curiosity Catalog, and it's the single best place to send anyone who wants the visual, scrollable version of everything in this primer:</p>
+
+  <div class="callout">
+    <div class="callout-label">Go look at this — it's the live version of this whole primer</div>
+    <p><strong><a href="https://red-peg-curiosity-catalog.vercel.app/" target="_blank" rel="noopener">red-peg-curiosity-catalog.vercel.app</a></strong></p>
+    <p>Same content as this primer, but as a scrollable site with charts, animations, and a guided ramp. <em>If you read nothing else, open this on a laptop.</em> Both the curve and the onboarding flow live there.</p>
+  </div>
+
+  <p>For now, the takeaway is short:</p>
+
+  <div class="pull">
+    The work you put in to learn AI in 2026 isn't expensive.<br>
+    It's the cheapest version of it you'll ever pay.<br>
+    <cite>— What I tell every person at RedPeg who says "I'll get to it next quarter"</cite>
+  </div>
+
+  <div class="watch">
+    <div class="watch-icon">▶</div>
+    <div class="watch-body">
+      <div class="watch-eyebrow">From AI Edges · YouTube · what shifts next</div>
+      <div class="watch-title">what will matter on the web (value wise)</div>
+      <a class="watch-link" href="https://www.youtube.com/watch?v=ib2m9HVX7as" target="_blank" rel="noopener">youtube.com/watch?v=ib2m9HVX7as</a>
+    </div>
+  </div>
+
+  <h2>Part two — the personal adoption curve</h2>
+
+  <p>Inside the macro curve, you're on a smaller, personal one. From an empirical analysis of 3,346 of my own AI conversations spanning January 2023 through April 2026 — not theory, observed behavior. This is the framework I use when I onboard people at RedPeg. It maps where you are and what the next move is.</p>
+
+  <div class="phases">
+    <div class="phase you">
+      <div class="phase-tag">Probably you</div>
+      <div class="phase-num">PHASE 1</div>
+      <div class="phase-name">Discovery</div>
+      <div class="phase-quote">"What can AI do?"</div>
+      <div class="phase-body">Short exchanges, simple questions, testing boundaries. AI is a search engine with personality. Every chat starts from zero. <br><br><strong>Tell:</strong> You open a tab, type, get an answer, close it. <br><br><strong>Volume:</strong> High. Value per session: low.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">PHASE 2</div>
+      <div class="phase-name">Strategic Partnership</div>
+      <div class="phase-quote">"Here's what I know — help me think about it."</div>
+      <div class="phase-body">Longer sessions (8-15 exchanges). You bring context, domain knowledge, files. AI refines and challenges instead of generating from scratch. <br><br><strong>Tell:</strong> You're pasting in briefs, giving feedback, iterating toward something better than either of you started with.</div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">PHASE 3</div>
+      <div class="phase-name">Invisible Integration</div>
+      <div class="phase-quote">"AI is just how I work now."</div>
+      <div class="phase-body">AI stops being a topic. It's the medium. You don't think about "using AI" any more than you think about "using email." Production, strategy, and creative all flow through it naturally. <br><br><strong>Tell:</strong> Someone asks "do you use AI?" and you have to think about it.</div>
+    </div>
+    <div class="phase me">
+      <div class="phase-tag">Where I live</div>
+      <div class="phase-num">PHASE 4</div>
+      <div class="phase-name">System Builder</div>
+      <div class="phase-quote">"How do I make this work for everyone?"</div>
+      <div class="phase-body">You flip from using AI for your own output to designing how a team uses AI. Building frameworks, onboarding processes, measurement systems. Individual productivity becomes organizational leverage. <br><br><strong>Tell:</strong> You're building templates, Skills, MCPs.</div>
+    </div>
+  </div>
+
+  <h2>The data behind it</h2>
+  <table>
+    <thead><tr><th>Phase</th><th>Style</th><th>Value/Session</th><th>Timeline</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Discovery</strong></td><td>2-4 exchanges, one-shot</td><td>Low</td><td>Weeks 1-4</td></tr>
+      <tr><td><strong>2. Partnership</strong></td><td>8-15 exchanges, iterative</td><td>Medium-High</td><td>Months 2-6</td></tr>
+      <tr><td><strong>3. Integration</strong></td><td>Varies, task-dependent</td><td>High (invisible)</td><td>Months 6-12</td></tr>
+      <tr><td><strong>4. System Builder</strong></td><td>Deep, multi-session arcs</td><td>Multiplied across team</td><td>Year 1+</td></tr>
+    </tbody>
+  </table>
+  <p>Total volume goes <em>down</em>. Value per session goes <em>up</em>. Fewer conversations, deeper engagement, higher leverage.</p>
+
+  <h2>What gets people stuck</h2>
+  <p>Most people plateau at Phase 1 because the mental model is wrong. They treat AI like a vending machine (insert question, receive answer) instead of a colleague (brief, collaborate, iterate).</p>
+
+  <div class="callout">
+    <div class="callout-label">Single biggest unlock — repeat from Tab 01 because it's that important</div>
+    <p>Stop asking AI questions. <strong>Start briefing it like a smart person who just joined your team and needs context.</strong></p>
+  </div>
+
+  <h2>The one-thing challenge</h2>
+  <p>Pick one recurring task you do every week. Use Claude for that one task, every time, for two weeks. Not everything. <em>One thing.</em> The repetition is what builds the muscle that gets you from Phase 1 to Phase 2.</p>
+
+  <p>For you, given your old role, candidates would be:</p>
+  <ul>
+    <li><strong>Weekly client status drafts</strong> — Claude reads your notes, drafts the update, you edit and send.</li>
+    <li><strong>Inbox triage</strong> — Claude reads overnight email, ranks by urgency, drafts replies for the obvious ones.</li>
+    <li><strong>Pre-meeting prep</strong> — Claude reads the last three call recaps and surfaces every open question you haven't closed yet.</li>
+    <li><strong>Recap cleanup</strong> — paste raw notes, get back something sendable.</li>
+  </ul>
+  <p>Pick the one that itches the most. Run it for two weeks. Then we talk about Phase 3.</p>
+
+  <div class="callout dark">
+    <div class="callout-label">Why I'm picky about the curve</div>
+    <p>This isn't about climbing for its own sake. Phase 1 is fine if your work doesn't require leverage. But for anyone running programs, leading teams, or trying to ship more than one person's output — staying at Phase 1 is a structural cap. The work comes in faster than you can answer it. <strong>You can't hire your way out of that anymore.</strong></p>
+  </div>
+</section>
+
+<!-- 09 RESOURCES -->
+<section class="panel" id="resources">
+  <div class="eyebrow">10 · Resources &amp; Videos</div>
+  <h1>Where to Look <span class="accent">When You're Ready For More.</span></h1>
+
+  <p class="lede">Everything I've referenced, plus the team-side resources I've built at RedPeg, plus the live places to stay current. Some of these are RedPeg-internal — I'll get you access. Some are public; just click through.</p>
+
+  <h2>Start here — the live site</h2>
+
+  <div class="res" style="border: 2px solid var(--red); padding: 22px;">
+    <div class="res-tag" style="background: var(--red); color: #fff;">LIVE · START HERE</div>
+    <div class="res-body">
+      <div class="res-title">RedPeg Curiosity Catalog — the AI onboarding + the Curve, in one site</div>
+      <div class="res-desc">The single best link to bookmark. Built as the "why it matters" destination for the RedPeg AI program kickoff and hosted on Vercel. It's both the AI onboarding flow <em>and</em> the visual version of the Curve (Tab 09). If you only open one thing from this primer — open this. Designed to be browsed by curiosity, not by feature.</div>
+      <div class="res-link"><a href="https://red-peg-curiosity-catalog.vercel.app/" target="_blank" rel="noopener">https://red-peg-curiosity-catalog.vercel.app/</a></div>
+    </div>
+  </div>
+
+  <h2>The RedPeg onboarding pack (PDFs)</h2>
+  <p>These are the live materials we ship to new RedPeg PMs. Probably the cleanest single set of references in this whole primer. I can email you the PDFs directly — they're all in <code>_share/</code> on my end.</p>
+
+  <div class="res">
+    <div class="res-tag pdf">PDF</div>
+    <div class="res-body">
+      <div class="res-title">Welcome to Claude — Quick Start</div>
+      <div class="res-desc">The 2-page welcome PDF a new team member gets. Short. Explains the shift (stop uploading, start pointing) and the file-naming pattern. The "if you read nothing else" doc.</div>
+      <a class="res-link" href="pdfs/welcome-to-claude-quick-start.pdf" target="_blank">Open PDF →</a>
+    </div>
+  </div>
+  <div class="res">
+    <div class="res-tag pdf">PDF</div>
+    <div class="res-body">
+      <div class="res-title">How to Onboard Claude at RedPeg</div>
+      <div class="res-desc">The long-form guide. The shift, the three places Claude lives, the "did you know / imagine if" scenarios, the RedPeg naming pattern, a 4-week adoption plan. Most of Tab 02 of this primer is condensed from this doc.</div>
+      <a class="res-link" href="pdfs/how-to-onboard-claude-at-redpeg.pdf" target="_blank">Open PDF →</a>
+    </div>
+  </div>
+  <div class="res">
+    <div class="res-tag pdf">PDF</div>
+    <div class="res-body">
+      <div class="res-title">Starter Skills for the RedPeg Team</div>
+      <div class="res-desc">Five Skills curated for how the account team actually works (Ideation, No-Pitch-Wins, CCO Deck Review, Grill-Me, Session Handoff). Plus the 15-skill Cowork pack and the BizDev project instructions.</div>
+      <a class="res-link" href="pdfs/starter-skills-for-the-redpeg-team.pdf" target="_blank">Open PDF →</a>
+    </div>
+  </div>
+
+  <h2>The HTML companion piece</h2>
+  <div class="res">
+    <div class="res-tag link">HTML</div>
+    <div class="res-body">
+      <div class="res-title">Claude at RedPeg — Team Reference (one-pager site)</div>
+      <div class="res-desc">A standalone HTML page in the RedPeg design system. Sections: the three surfaces (Chat / Cowork / Code), Projects deep-dive, Sharing, Artifacts, When to use what, Decks (the full flow), Skills &amp; Integrations, Quick Decision Guide, Glossary.</div>
+      <div class="res-link">redpeg-claude-guide.html</div>
+    </div>
+  </div>
+
+  <h2>Live tools you can poke at</h2>
+  <div class="res">
+    <div class="res-tag link">LIVE</div>
+    <div class="res-body">
+      <div class="res-title">The Ladder That Isn't</div>
+      <div class="res-desc">Live interactive editorial dashboard about American wealth — built as a Curio Studio sub-project. Six tabs of scaled-area visualizations, sims, and policy framing. Useful as an example of what a single Claude-driven build can produce.</div>
+      <div class="res-link">https://ladder-mu.vercel.app</div>
+    </div>
+  </div>
+  <div class="res">
+    <div class="res-tag link">LIVE</div>
+    <div class="res-body">
+      <div class="res-title">Style Sync (AI moodboard tool)</div>
+      <div class="res-desc">Category + client + brief = a moodboard in 60 seconds. Replaces hand-pulled Pinterest references for agency creative work. Next.js + Supabase + OpenAI + Unsplash. Vibe-coded with Claude.</div>
+      <div class="res-link">https://style-sync-eight.vercel.app/dashboard</div>
+    </div>
+  </div>
+  <div class="res">
+    <div class="res-tag link">LIVE</div>
+    <div class="res-body">
+      <div class="res-title">Ryan O'Connor — Portfolio</div>
+      <div class="res-desc">My personal portfolio. AI chatbot per project, project filtering, papers library, interactive labs. Built in Next.js 16. The home for the essays mentioned in Tab 07.</div>
+      <div class="res-link">https://ryanoconnor.design</div>
+    </div>
+  </div>
+
+  <h2>YouTube — handpicked from our "AI Edges" Teams channel</h2>
+  <p>The five videos I've shared in our "AI Edges" Teams channel that I'd actually want you to watch. Listed roughly in the order I'd watch them. <strong>Click through; titles are mine.</strong></p>
+
+  <div class="res">
+    <div class="res-tag video">YOUTUBE</div>
+    <div class="res-body">
+      <div class="res-title">beginner - start here. Claude 101</div>
+      <a class="res-link" href="https://www.youtube.com/watch?v=ER7fnAZkayE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ER7fnAZkayE</a>
+    </div>
+  </div>
+  <div class="res">
+    <div class="res-tag video">YOUTUBE</div>
+    <div class="res-body">
+      <div class="res-title">Claude Chat vs. Cowork? What are the differences</div>
+      <a class="res-link" href="https://www.youtube.com/watch?v=56pN4nQmnk8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=56pN4nQmnk8</a>
+    </div>
+  </div>
+  <div class="res">
+    <div class="res-tag video">YOUTUBE</div>
+    <div class="res-body">
+      <div class="res-title">15 Claude Skills</div>
+      <a class="res-link" href="https://www.youtube.com/watch?v=0bRxpRupE5Y" target="_blank" rel="noopener">https://www.youtube.com/watch?v=0bRxpRupE5Y</a>
+    </div>
+  </div>
+  <div class="res">
+    <div class="res-tag video">YOUTUBE</div>
+    <div class="res-body">
+      <div class="res-title">what will matter on the web (value wise)</div>
+      <a class="res-link" href="https://www.youtube.com/watch?v=ib2m9HVX7as" target="_blank" rel="noopener">https://www.youtube.com/watch?v=ib2m9HVX7as</a>
+    </div>
+  </div>
+  <div class="res">
+    <div class="res-tag video">YOUTUBE</div>
+    <div class="res-body">
+      <div class="res-title">Claude Design. ooof… its good. And is a tease for the future.</div>
+      <a class="res-link" href="https://www.youtube.com/watch?v=KlPxWaY91rE" target="_blank" rel="noopener">https://www.youtube.com/watch?v=KlPxWaY91rE</a>
+    </div>
+  </div>
+
+  <h2>The technical setup (for whenever you want to go deeper)</h2>
+  <div class="res">
+    <div class="res-tag tool">SETUP</div>
+    <div class="res-body">
+      <div class="res-title">Brain MCP — Setup Guide</div>
+      <div class="res-desc">My personal MCP server. 11 tools (search, read, list, voice profile, idea append, daily log, etc.). Runs locally in Python. The whole config is ~10 lines of JSON.</div>
+      <div class="res-link">file: Tools/MCP Setup Guide.md</div>
+    </div>
+  </div>
+  <div class="res">
+    <div class="res-tag tool">SETUP</div>
+    <div class="res-body">
+      <div class="res-title">Three pre-packaged Claude Project bundles</div>
+      <div class="res-desc"><strong>Career Brain</strong> (9 files) · <strong>RedPeg Brain</strong> (24 files, shareable) · <strong>Ryan Everything</strong> (16 files). Each one has its own Instructions block ready to paste into a new Project.</div>
+      <div class="res-link">folder: _upload/</div>
+    </div>
+  </div>
+
+  <h2>The starter pack — if you do this in order</h2>
+  <ol>
+    <li>Read this primer end-to-end. Pick one tab to re-read tomorrow.</li>
+    <li>Download Claude Cowork on whatever your current daily-driver laptop is. Free with any Claude plan.</li>
+    <li>Make one Project. Doesn't matter what. Upload three files you actually use. Add one paragraph of custom instructions.</li>
+    <li>Pick one recurring task. Use the Project for that task, every time, for two weeks (the one-thing challenge from Tab 08).</li>
+    <li>When that's working, install one Skill. CCO Deck Review or Grill-Me are both good starters.</li>
+    <li>When <em>that's</em> working, look at MCP. Hook Claude into Outlook or your calendar. The morning briefing pattern starts here.</li>
+    <li>By month three, you're at Phase 3. Then we talk about building your own Brain.</li>
+  </ol>
+
+  <div class="callout cyan">
+    <div class="callout-label">Open invitation</div>
+    <p>Any of this — confusing, intriguing, want to try, don't want to try — text me. I built most of this infrastructure for the RedPeg team and would happily walk you through any piece of it on a 30-minute call. Easier to show than to write. The writing is just so you have somewhere to point back to.</p>
+  </div>
+
+  <p style="margin-top: 36px; font-family: 'Fraunces', serif; font-size: 18px; color: var(--t1); font-style: italic;">— Ryan</p>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="left">Personal · For a former colleague · Not for external distribution</div>
+  <div class="right">Built in Claude · 2026</div>
+</footer>
+
+<script>
+(function() {
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+
+  function activate(name) {
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    panels.forEach(p => p.classList.toggle('active', p.id === name));
+    if (history.replaceState) {
+      history.replaceState(null, '', '#' + name);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabs.forEach(t => {
+    t.addEventListener('click', () => activate(t.dataset.tab));
+  });
+
+  // deep-link via hash
+  const hash = window.location.hash.replace('#', '');
+  if (hash && document.getElementById(hash)) {
+    activate(hash);
+  }
+
+  // keyboard nav: left/right between tabs
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    const order = Array.from(tabs).map(t => t.dataset.tab);
+    const current = document.querySelector('.tab.active').dataset.tab;
+    const idx = order.indexOf(current);
+    if (e.key === 'ArrowRight' && idx < order.length - 1) activate(order[idx + 1]);
+    if (e.key === 'ArrowLeft' && idx > 0) activate(order[idx - 1]);
+  });
+})();
+</script>
+
+</body>
+</html>
